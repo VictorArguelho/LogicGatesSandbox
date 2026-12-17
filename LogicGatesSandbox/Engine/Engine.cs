@@ -14,14 +14,15 @@ public static class Engine
 {
     internal static GL GL { get; private set; } = null!;
     internal static IInputContext InputContext { get; private set; } = null!;
+    internal static string AssetsPath { get; private set; } = null!;
 
-    public static void Start()
+    public static void Run(RunConfig config)
     {
         using IWindow window = Window.Create(GetWindowOptions());
 
         window.Load += () =>
         {
-            WindowIcon.Set(window, "Assets/Icon.png");
+            WindowIcon.Set(window, config.IconPath);
 
             GL = window.CreateOpenGL();
 
@@ -45,6 +46,8 @@ public static class Engine
                 window.FramebufferSize.X,
                 window.FramebufferSize.Y
             );
+
+            AssetsPath = config.AssetsPath;
 
             TextureRenderer.Initialize();
 

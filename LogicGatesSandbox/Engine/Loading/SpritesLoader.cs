@@ -8,12 +8,13 @@ namespace LogicGatesSandbox.Engine.Loading;
 
 public static class SpritesLoader
 {
-    private const string SPRITES_FOLDER = "Assets/Sprites";
     private static readonly string[] IMAGE_EXTENSIONS = [
         ".png", 
         ".jpg", 
         ".jpeg"
     ];
+
+    private static readonly string _spritesFolder = Engine.AssetsPath;
 
     private readonly static Dictionary<string, Texture> _sprites = [];
 
@@ -46,7 +47,7 @@ public static class SpritesLoader
 
     private static IEnumerable<string> EnumerateImagePaths() =>
         Directory.EnumerateFiles(
-            SPRITES_FOLDER,
+            _spritesFolder,
             "*",
             SearchOption.AllDirectories
         );
