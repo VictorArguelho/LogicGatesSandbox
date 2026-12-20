@@ -4,7 +4,7 @@
 QualitySettings:
   m_ObjectHideFlags: 0
   serializedVersion: 5
-  m_CurrentQuality: 0
+  m_CurrentQuality: 5
   m_QualitySettings:
   - serializedVersion: 5
     name: Very Low
@@ -43,7 +43,7 @@ QualitySettings:
     streamingMipmapsRenderersPerFrame: 512
     streamingMipmapsMaxLevelReduction: 2
     streamingMipmapsMaxFileIORequests: 1024
-    particleRaycastBudget: 0
+    particleRaycastBudget: 4
     asyncUploadTimeSlice: 2
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
@@ -326,7 +326,7 @@ QualitySettings:
     excludedTargetPlatforms: []
   m_TextureMipmapLimitGroupNames: []
   m_PerPlatformDefaultQuality:
-    Android: 0
+    Android: 2
     GameCoreScarlett: 5
     GameCoreXboxOne: 5
     Lumin: 5
@@ -334,11 +334,10 @@ QualitySettings:
     Nintendo Switch 2: 5
     PS4: 5
     PS5: 5
-    Server: 0
     Stadia: 5
-    Standalone: 0
-    WebGL: 0
-    Windows Store Apps: 0
+    Standalone: 5
+    WebGL: 3
+    Windows Store Apps: 5
     XboxOne: 5
     iPhone: 2
     tvOS: 2
