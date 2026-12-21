@@ -19,7 +19,7 @@ public partial class InteractionManager : Singleton<InteractionManager>
     {
         base.Update();
 
-        if (InputManager.IsDragging && InputManager.MouseTranslation != Vector2.zero)
-            OnMove?.Invoke(InputManager.MouseTranslation);
+        if (InputManager.IsDragging && InputManager.MouseWordlTranslation != Vector2.zero)
+            OnMove?.Invoke(InputManager.MouseWordlTranslation);
     }
 }

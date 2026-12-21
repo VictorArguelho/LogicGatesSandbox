@@ -11,11 +11,16 @@ public partial class InputManager : Singleton<InputManager>
     public static event Action OnEndSelect;
     public static event Action OnDelete;
 
+    public static bool IsMovingCamera => Input.GetMouseButton(2);
+
     public static bool IsDragging => Input.GetMouseButton(1);
     public static bool IsShiftPressed => Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
 
+    public static Vector2 MouseScreenPosition { get; private set; }
+    public static Vector2 MouseScreenTranslation { get; private set; }
     public static Vector2 MouseWorldPosition { get; private set; }
-    public static Vector2 MouseTranslation { get; private set; }
+    public static Vector2 MouseWordlTranslation { get; private set; }
+    public static float ScrollDelta => Input.GetAxis("Mouse ScrollWheel");
 
 
     private void Start()
@@ -27,9 +32,7 @@ public partial class InputManager : Singleton<InputManager>
     {
         base.Update();
 
-        Vector2 mousePosition = _camera.ScreenToWorldPoint(Input.mousePosition);
-        MouseTranslation = mousePosition - MouseWorldPosition;
-        MouseWorldPosition = mousePosition;
+        UpdateMousePositions();
 
         if (Input.GetMouseButtonDown(0))
             OnStartSelect?.Invoke();
@@ -39,5 +42,17 @@ public partial class InputManager : Singleton<InputManager>
 
         if (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace))
             OnDelete?.Invoke();
+    }
+
+    private void UpdateMousePositions()
+    {
+        Vector2 screenPosition = Input.mousePosition;
+        Vector2 wordlPosition = _camera.ScreenToWorldPoint(screenPosition);
+
+        MouseScreenTranslation = screenPosition - MouseScreenPosition;
+        MouseScreenPosition = screenPosition;
+
+        MouseWordlTranslation = wordlPosition - MouseWorldPosition;
+        MouseWorldPosition = wordlPosition;
     }
 }
