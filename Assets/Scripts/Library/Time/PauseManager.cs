@@ -1,0 +1,57 @@
+﻿using System;
+using Unity.Scripting.LifecycleManagement;
+using UnityEngine;
+
+[NoAutoStaticsCleanup]
+public static class PauseManager
+{
+    public static bool IsPaused { get; private set; } = false;
+    public static event Action OnPause;
+    public static event Action OnUnpause;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        IsPaused = false;
+        OnPause = null;
+        OnUnpause = null;
+    }
+
+    public static void RegisterPausable(PausableBehaviour pausable)
+    {
+        OnPause += pausable.Pause;
+        OnUnpause += pausable.Unpause;
+    }
+
+    public static void UnregisterPausable(PausableBehaviour pausable)
+    {
+        OnPause -= pausable.Pause;
+        OnUnpause -= pausable.Unpause;
+    }
+
+    public static void TogglePause()
+    {
+        if (IsPaused)
+            Unpause();
+        else
+            Pause();
+    }
+
+    public static void Pause()
+    {
+        if (IsPaused)
+            return;
+
+        IsPaused = true;
+        OnPause?.Invoke();
+    }
+
+    public static void Unpause()
+    {
+        if (!IsPaused)
+            return;
+
+        IsPaused = false;
+        OnUnpause?.Invoke();
+    }
+}
