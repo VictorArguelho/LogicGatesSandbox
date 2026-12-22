@@ -15,13 +15,12 @@ public partial class InteractionManager : Singleton<InteractionManager>
 
         InputManager.OnDelete += () => OnDelete?.Invoke();
         InputManager.OnInteract += () => OnInteract?.Invoke();
+        InputManager.OnMouseMove += HandleMouseMove;
     }
 
-    protected override void Update()
+    private void HandleMouseMove()
     {
-        base.Update();
-
-        if (InputManager.IsDragging && InputManager.MouseWordlTranslation != Vector2.zero)
+        if (InputManager.IsDragging)
             OnDrag?.Invoke(InputManager.MouseWordlTranslation);
     }
 }

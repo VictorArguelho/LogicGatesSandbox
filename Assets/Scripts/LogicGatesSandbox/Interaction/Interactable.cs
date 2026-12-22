@@ -6,6 +6,51 @@ public class Interactable : MonoBehaviour
 {
     private Selectable _selectable;
 
+    private bool _canBeMoved = true;
+    private bool _canBeDeleted = true;
+    private bool _canBeInteracted = true;
+
+    public ToolCode InteractionTool { get; set; }
+
+    public bool CanBeMoved
+    {
+        get => _canBeMoved;
+        set
+        {
+            if (_canBeMoved == value)
+                return;
+
+            _canBeMoved = value;
+            Register();
+        }
+    }
+
+    public bool CanBeDeleted
+    {
+        get => _canBeDeleted;
+        set
+        {
+            if (_canBeDeleted == value)
+                return;
+
+            _canBeDeleted = value;
+            Register();
+        }
+    }
+
+    public bool CanBeInteracted
+    {
+        get => _canBeInteracted;
+        set
+        {
+            if (_canBeInteracted == value)
+                return;
+
+            _canBeInteracted = value;
+            Register();
+        }
+    }
+
     public event Action OnInteract;
 
     private void Awake() =>
@@ -29,9 +74,16 @@ public class Interactable : MonoBehaviour
 
     private void Register()
     {
-        InteractionManager.OnDrag += HandleMove;
-        InteractionManager.OnDelete += HandleDelete;
-        InteractionManager.OnInteract += HandleInteract;
+        Unregister();
+
+        if (CanBeMoved)
+            InteractionManager.OnDrag += HandleMove;
+
+        if (CanBeDeleted)
+            InteractionManager.OnDelete += HandleDelete;
+
+        if (CanBeInteracted)
+            InteractionManager.OnInteract += HandleInteract;
     }
 
     private void Unregister()
@@ -41,13 +93,27 @@ public class Interactable : MonoBehaviour
         InteractionManager.OnInteract -= HandleInteract;
     }
 
-    private void HandleMove(Vector2 translation) =>
+    private void HandleMove(Vector2 translation)
+    {
+        if (ToolManager.CurrentTool != InteractionTool)
+            return;
+
         transform.Translate(translation);
+    }  
 
-    private void HandleInteract() =>
+    private void HandleInteract()
+    {
+        if (ToolManager.CurrentTool != InteractionTool)
+            return;
+
         OnInteract?.Invoke();
+    } 
 
+    private void HandleDelete()
+    {
+        if (ToolManager.CurrentTool != InteractionTool)
+            return;
 
-    private void HandleDelete() =>
         _selectable.Delete();
+    }
 }

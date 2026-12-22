@@ -12,6 +12,8 @@ public partial class InputManager : Singleton<InputManager>
     public static event Action OnInteract;
     public static event Action OnDelete;
 
+    public static event Action OnMouseMove;
+
     public static bool IsMovingCamera => Input.GetMouseButton(2);
 
     public static bool IsDragging => Input.GetMouseButton(1);
@@ -58,5 +60,8 @@ public partial class InputManager : Singleton<InputManager>
 
         MouseWordlTranslation = wordlPosition - MouseWorldPosition;
         MouseWorldPosition = wordlPosition;
+
+        if (MouseScreenTranslation != Vector2.zero)
+            OnMouseMove?.Invoke();
     }
 }

@@ -13,7 +13,7 @@ public class SignalNode : MonoBehaviour
     private Selectable _selectable;
 
     public SignalNodeIdentifier Identifier { get; private set; }
-    public bool State { get; private set; } = false;
+    public bool Signal { get; private set; } = false;
 
     public int InputLimit { get; set; } = NO_LIMIT_CODE;
     public int OutputLimit { get; set; } = NO_LIMIT_CODE;
@@ -22,6 +22,10 @@ public class SignalNode : MonoBehaviour
     public bool CanConnectOut => OutputLimit == NO_LIMIT_CODE || _connectedOutputs.Count < OutputLimit;
 
     public event Action<bool> OnStateChange;
+    public event Action<SignalNode> OnDisconnectIn;
+    public event Action<SignalNode> OnDisconnectOut;
+    public event Action<SignalNode> OnDelete;
+    public event Action OnMove;
 
     private void Awake() =>
         _selectable = GetComponent<Selectable>();
@@ -29,6 +33,7 @@ public class SignalNode : MonoBehaviour
     private void OnEnable()
     {
         _selectable.OnSelected += HandleSelected;
+        _selectable.OnDelete += HandleDelete;
         SignalNodeManager.RegisterNodeSelectable(_selectable);
     }
         
@@ -36,29 +41,45 @@ public class SignalNode : MonoBehaviour
     private void OnDisable()
     {
         _selectable.OnSelected -= HandleSelected;
+        _selectable.OnDelete -= HandleDelete;
         SignalNodeManager.UnregisterNodeSelectable(_selectable);
     }
 
     public void Initialize(ulong ownerId, uint id) =>
         Identifier = new(ownerId, id);
 
+    public Vector2 GetPosition() =>
+        transform.position;
+
+    public void Moved() =>
+        OnMove?.Invoke();
+
     public void SetState(bool state)
     {
-        if (State == state)
+        if (Signal == state)
             return;
 
-        State = state;
-        OnStateChange?.Invoke(State);
+        Signal = state;
+        OnStateChange?.Invoke(Signal);
     }
 
     public void InvertState() =>
-        SetState(!State);
+        SetState(!Signal);
 
     public bool IsConnectedIn(SignalNodeIdentifier identifier) =>
         _connectedInputs.Contains(identifier);
 
     public bool IsConnectedOut(SignalNodeIdentifier identifier) =>
         _connectedOutputs.Contains(identifier);
+
+    public void Disconnect(SignalNode node)
+    {
+        DisconnectIn(node);
+        DisconnectOut(node);
+
+        node.DisconnectIn(this);
+        node.DisconnectOut(this);
+    }
 
     public bool TryConnectIn(SignalNode node)
     {
@@ -68,37 +89,63 @@ public class SignalNode : MonoBehaviour
         if (!node.TryConnectOut(this))
             return false;
 
-        _connectedInputs.Add(node.Identifier);
-        node.OnStateChange += SetState;
-
-        SetState(node.State);
-
+        ConnectIn(node);
         return true;
     }
 
     private bool TryConnectOut(SignalNode node)
     {
-        if (node == this)
+        if (node == this || !CanConnectOut || IsConnectedOut(node.Identifier))
             return false;
 
-        if (!CanConnectOut)
-            return false;
-
-        return _connectedOutputs.Add(node.Identifier);
+        ConnectOut(node);
+        return true;
     }
 
-    public void DisconnectIn(SignalNode node)
+    private void DisconnectIn(SignalNode node)
     {
         if (_connectedInputs.Remove(node.Identifier))
+        {
             node.OnStateChange -= SetState;
+            node.OnDelete -= DisconnectIn;
+            OnDisconnectIn?.Invoke(node);
+        }
+            
     }
 
-    public void DisconnectOut(SignalNode node) =>
-        _connectedOutputs.Remove(node.Identifier);
+    private void DisconnectOut(SignalNode node)
+    {
+        if (_connectedOutputs.Remove(node.Identifier))
+        {
+            node.OnDelete -= DisconnectOut;
+
+            OnDisconnectOut?.Invoke(node);
+        }     
+    }
+
+    private void ConnectIn(SignalNode node)
+    {
+        _connectedInputs.Add(node.Identifier);
+
+        node.OnStateChange += SetState;
+        node.OnDelete += DisconnectIn;
+
+        SetState(node.Signal);
+    }
+
+    private void ConnectOut(SignalNode node)
+    {
+        _connectedOutputs.Add(node.Identifier);
+
+        node.OnDelete += DisconnectOut;
+    }
 
     private void HandleSelected()
     {
         if (CanConnectOut)
             SignalNodeManager.TryStartConnection(this);
     }
+
+    private void HandleDelete(Selectable selectable) =>
+        OnDelete?.Invoke(this);
 }

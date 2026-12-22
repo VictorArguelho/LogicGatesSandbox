@@ -10,6 +10,8 @@ public partial class SignalNodeManager : Singleton<SignalNodeManager>
     public static bool IsConnecting { get; private set; } = false;
     public static SignalNode ConnectingOutputNode { get; private set; }
 
+    public static event Action<SignalNode> OnStartConnection;
+    public static event Action OnEndConnection;
     public static event Action<SignalNode, SignalNode> OnConnect;
 
     protected override void Awake()
@@ -29,8 +31,8 @@ public partial class SignalNodeManager : Singleton<SignalNodeManager>
         if (!output.IsConnectedOut(input.Identifier) || !input.IsConnectedIn(output.Identifier))
             return;
 
-        output.DisconnectOut(input);
-        input.DisconnectIn(output);
+        output.Disconnect(input);
+        input.Disconnect(output);
     }
 
     public static void TryStartConnection(SignalNode node)
@@ -40,6 +42,7 @@ public partial class SignalNodeManager : Singleton<SignalNodeManager>
 
         ConnectingOutputNode = node;
         IsConnecting = true;
+        OnStartConnection?.Invoke(ConnectingOutputNode);
     }
 
     private static void TryEndConnection()
@@ -76,5 +79,6 @@ public partial class SignalNodeManager : Singleton<SignalNodeManager>
     {
         IsConnecting = false;
         ConnectingOutputNode = null;
+        OnEndConnection?.Invoke();
     }
 }
