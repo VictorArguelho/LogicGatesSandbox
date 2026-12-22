@@ -5,7 +5,8 @@ using UnityEngine;
 [AutoStaticsCleanup]
 public partial class InteractionManager : Singleton<InteractionManager>
 {
-    public static event Action<Vector2> OnMove;
+    public static event Action<Vector2> OnDrag;
+    public static event Action OnInteract;
     public static event Action OnDelete;
 
     protected override void Awake()
@@ -13,6 +14,7 @@ public partial class InteractionManager : Singleton<InteractionManager>
         base.Awake();
 
         InputManager.OnDelete += () => OnDelete?.Invoke();
+        InputManager.OnInteract += () => OnInteract?.Invoke();
     }
 
     protected override void Update()
@@ -20,6 +22,6 @@ public partial class InteractionManager : Singleton<InteractionManager>
         base.Update();
 
         if (InputManager.IsDragging && InputManager.MouseWordlTranslation != Vector2.zero)
-            OnMove?.Invoke(InputManager.MouseWordlTranslation);
+            OnDrag?.Invoke(InputManager.MouseWordlTranslation);
     }
 }

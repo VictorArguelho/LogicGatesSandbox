@@ -4,7 +4,7 @@
 [RequireComponent(typeof(Selectable))]
 public class SelectionVisual : MonoBehaviour
 {
-    [SerializeField] private float _selectedAlphaRatio;
+    private const float SELECTED_ALPHA_RATIO = 0.5f;
 
     private SpriteRenderer _renderer;
     private Selectable _selectable;
@@ -33,7 +33,7 @@ public class SelectionVisual : MonoBehaviour
             _renderer.color.r,
             _renderer.color.g,
             _renderer.color.b,
-            _selectedAlphaRatio
+            SELECTED_ALPHA_RATIO
         );
     }
 

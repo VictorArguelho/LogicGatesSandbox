@@ -9,6 +9,7 @@ public partial class InputManager : Singleton<InputManager>
 
     public static event Action OnStartSelect;
     public static event Action OnEndSelect;
+    public static event Action OnInteract;
     public static event Action OnDelete;
 
     public static bool IsMovingCamera => Input.GetMouseButton(2);
@@ -42,6 +43,9 @@ public partial class InputManager : Singleton<InputManager>
 
         if (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace))
             OnDelete?.Invoke();
+
+        if (Input.GetKeyDown(KeyCode.F))
+            OnInteract?.Invoke();
     }
 
     private void UpdateMousePositions()
