@@ -23,21 +23,22 @@ public class CableManager : Singleton<CableManager>
     private void HandleStartConnection(SignalNode node)
     {
         _outConnection = node;
-        _outConnection.OnMove += HandleRefreshPreview;
+        _outConnection.OnMove += RefreshPreview;
         _previewCable.gameObject.SetActive(true);
-        InputManager.OnMouseMove += HandleRefreshPreview;
+        InputManager.OnMouseMove += RefreshPreview;
+        RefreshPreview();
     }
 
     private void HandleEndConnection()
     {
         if (_outConnection != null)
         {
-            _outConnection.OnMove -= HandleRefreshPreview;
+            _outConnection.OnMove -= RefreshPreview;
             _outConnection = null;
         }
 
         _previewCable.gameObject.SetActive(false);
-        InputManager.OnMouseMove -= HandleRefreshPreview;
+        InputManager.OnMouseMove -= RefreshPreview;
     }
 
     private void CreateCable(SignalNode outNode, SignalNode inNode)
@@ -46,7 +47,7 @@ public class CableManager : Singleton<CableManager>
         cable.Initialize(outNode, inNode);
     }
 
-    private void HandleRefreshPreview()
+    private void RefreshPreview()
     {
         if (_outConnection == null)
             return;

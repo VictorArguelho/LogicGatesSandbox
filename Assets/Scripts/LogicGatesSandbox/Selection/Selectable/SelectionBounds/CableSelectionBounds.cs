@@ -8,6 +8,6 @@ public class CableSelectionBounds : MonoBehaviour, ISelectionBounds
     private void Awake() =>
         _cable = GetComponent<Cable>();
 
-    public Bounds GetBounds() =>
+    public OrientedBounds GetBounds() =>
         _cable.GetBounds();
 }

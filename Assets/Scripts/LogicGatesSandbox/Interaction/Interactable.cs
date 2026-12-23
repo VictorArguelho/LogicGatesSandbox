@@ -51,6 +51,7 @@ public class Interactable : MonoBehaviour
         }
     }
 
+    public event Action OnMove;
     public event Action OnInteract;
 
     private void Awake() =>
@@ -99,6 +100,7 @@ public class Interactable : MonoBehaviour
             return;
 
         transform.Translate(translation);
+        OnMove?.Invoke();
     }  
 
     private void HandleInteract()

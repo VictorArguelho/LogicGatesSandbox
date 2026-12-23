@@ -111,15 +111,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d069f6a36c165b4fbd372bc3c23248c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CableRenderer
-  _width: 0.2
+  _sortingLayerName: Cables
+  _sortingOrder: 0
+  _width: 0.15
   _cornerSegments: 8
-  _arrowSpacing: 0.4
-  _arrowLength: 0.12
-  _arrowWidth: 0.5
+  _arrowSpacing: 0.6
+  _arrowLength: 0.15
+  _arrowWidth: 0.8
   _inactiveCableColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _inactiveArrowColor: {r: 0.25, g: 0.25, b: 0.25, a: 1}
-  _activeCableColor: {r: 0, g: 0, b: 1, a: 1}
-  _activeArrowColor: {r: 0, g: 1, b: 1, a: 1}
+  _activeCableColor: {r: 0.43137258, g: 0.8000001, b: 0.8941177, a: 1}
+  _activeArrowColor: {r: 0.15873088, g: 0.3417432, b: 0.38679248, a: 1}
 --- !u!114 &3956570005555836458
 MonoBehaviour:
   m_ObjectHideFlags: 0

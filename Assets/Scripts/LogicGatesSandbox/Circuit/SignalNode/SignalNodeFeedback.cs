@@ -23,5 +23,5 @@ public class SignalNodeFeedback : MonoBehaviour
         _node.OnSignalChange -= HandleChangeSignal;
 
     private void HandleChangeSignal(bool value) =>
-        _renderer.sprite = value ? _onSprite : _onSprite;
+        _renderer.sprite = value ? _onSprite : _offSprite;
 }

@@ -53,22 +53,34 @@ public class Cable : MonoBehaviour
         _renderer.SetPowered(Signal);
     }
 
-    public Bounds GetBounds()
+    public OrientedBounds GetBounds()
     {
-        Vector3 min = Vector3.Min(
-            transform.InverseTransformPoint(_origin),
-            transform.InverseTransformPoint(_destination)
+        Vector2 direction = _destination - _origin;
+        float length = direction.magnitude;
+
+        if (length <= 0.0001f)
+            return new OrientedBounds(
+                _origin,
+                Vector2.right,
+                Vector2.up,
+                Vector2.zero
+            );
+
+        direction /= length;
+
+        Vector2 normal = new(-direction.y, direction.x);
+
+        float halfWidth = _renderer.GetWidth() * 0.5f;
+
+        return new OrientedBounds(
+            (_origin + _destination) * 0.5f,
+            direction,
+            normal,
+            new Vector2(
+                length * 0.5f + halfWidth,
+                halfWidth
+            )
         );
-
-        Vector3 max = Vector3.Max(
-            transform.InverseTransformPoint(_origin),
-            transform.InverseTransformPoint(_destination)
-        );
-
-        Bounds bounds = new((min + max) * 0.5f, max - min);
-        bounds.Expand(_renderer.GetWidth());
-
-        return bounds;
     }
 
     public void SetSignal(bool signal)

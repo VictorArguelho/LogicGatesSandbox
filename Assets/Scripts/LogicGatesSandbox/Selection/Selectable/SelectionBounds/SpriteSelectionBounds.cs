@@ -8,6 +8,6 @@ public class SpriteSelectionBounds : MonoBehaviour, ISelectionBounds
     private void Awake() =>
         _renderer = GetComponent<SpriteRenderer>();
 
-    public Bounds GetBounds() =>
+    public OrientedBounds GetBounds() =>
         _renderer.bounds;
 }

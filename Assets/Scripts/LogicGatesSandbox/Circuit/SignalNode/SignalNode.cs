@@ -10,15 +10,22 @@ public class SignalNode : MonoBehaviour
 
     private readonly HashSet<SignalNodeIdentifier> _connectedInputs = new();
     private readonly HashSet<SignalNodeIdentifier> _connectedOutputs = new();
+
     private Selectable _selectable;
+
+    private int _inputLimit = 1;
 
     public SignalNodeIdentifier Identifier { get; private set; }
     public bool Signal { get; private set; } = false;
 
-    public int InputLimit { get; set; } = NO_LIMIT_CODE;
+    public int InputLimit
+    {
+        get => _inputLimit;
+        set => _inputLimit = Mathf.Clamp(value, 0, 1);
+    }
     public int OutputLimit { get; set; } = NO_LIMIT_CODE;
 
-    public bool CanConnectIn => InputLimit == NO_LIMIT_CODE || _connectedInputs.Count < InputLimit;
+    public bool CanConnectIn => _connectedInputs.Count < InputLimit;
     public bool CanConnectOut => OutputLimit == NO_LIMIT_CODE || _connectedOutputs.Count < OutputLimit;
 
     public event Action<bool> OnSignalChange;
@@ -48,13 +55,13 @@ public class SignalNode : MonoBehaviour
     public void Initialize(ulong ownerId, uint id) =>
         Identifier = new(ownerId, id);
 
-    public Vector2 GetPosition() =>
-        transform.position;
-
     public void Moved() =>
         OnMove?.Invoke();
 
-    public void SetState(bool state)
+    public Vector2 GetPosition() =>
+        transform.position;
+
+    public void SetSignal(bool state)
     {
         if (Signal == state)
             return;
@@ -64,7 +71,7 @@ public class SignalNode : MonoBehaviour
     }
 
     public void InvertSignal() =>
-        SetState(!Signal);
+        SetSignal(!Signal);
 
     public bool IsConnectedIn(SignalNodeIdentifier identifier) =>
         _connectedInputs.Contains(identifier);
@@ -106,11 +113,11 @@ public class SignalNode : MonoBehaviour
     {
         if (_connectedInputs.Remove(node.Identifier))
         {
-            node.OnSignalChange -= SetState;
+            node.OnSignalChange -= SetSignal;
             node.OnDelete -= DisconnectIn;
             OnDisconnectIn?.Invoke(node);
+            SetSignal(false);
         }
-            
     }
 
     private void DisconnectOut(SignalNode node)
@@ -127,10 +134,10 @@ public class SignalNode : MonoBehaviour
     {
         _connectedInputs.Add(node.Identifier);
 
-        node.OnSignalChange += SetState;
+        node.OnSignalChange += SetSignal;
         node.OnDelete += DisconnectIn;
 
-        SetState(node.Signal);
+        SetSignal(node.Signal);
     }
 
     private void ConnectOut(SignalNode node)

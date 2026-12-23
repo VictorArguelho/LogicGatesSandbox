@@ -2,5 +2,5 @@
 
 public interface ISelectionBounds
 {
-    Bounds GetBounds();
+    public OrientedBounds GetBounds();
 }

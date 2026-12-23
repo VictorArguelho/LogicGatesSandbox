@@ -47,11 +47,11 @@ public class Selectable : MonoBehaviour
     }
 
     public bool IsUnderMouse() =>
-        GetBounds().Contains(InputManager.MouseWorldPosition);
+        GetBounds().ContainsPoint(InputManager.MouseWorldPosition);
 
     public bool IsOnArea(Bounds bounds) =>
         GetBounds().Intersects(bounds);
 
-    private Bounds GetBounds() =>
+    private OrientedBounds GetBounds() =>
         _bounds.GetBounds();
 }

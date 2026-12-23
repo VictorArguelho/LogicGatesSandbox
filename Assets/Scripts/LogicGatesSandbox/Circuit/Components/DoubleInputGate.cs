@@ -16,6 +16,10 @@ public class DoubleInputGate : CircuitComponent
 
         _code = data.Code;
 
+        Interactable.OnMove += _inputA.Moved;
+        Interactable.OnMove += _inputB.Moved;
+        Interactable.OnMove += _output.Moved;
+
         _inputA.Initialize(id, GetId());
         _inputB.Initialize(id, GetId());
         _output.Initialize(id, GetId());
@@ -34,7 +38,7 @@ public class DoubleInputGate : CircuitComponent
     }
 
     private void RefreshSignals(bool holder) =>
-        _output.SetState(Operation());
+        _output.SetSignal(Operation());
 
     private bool Operation()
     {

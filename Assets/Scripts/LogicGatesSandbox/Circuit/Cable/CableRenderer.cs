@@ -5,6 +5,10 @@ using UnityEngine;
 [RequireComponent(typeof(MeshRenderer))]
 public class CableRenderer : MonoBehaviour
 {
+    [Header("Rendering")]
+    [SerializeField] private string _sortingLayerName = "Default";
+    [SerializeField] private int _sortingOrder;
+
     [Header("Geometry")]
     [SerializeField, Min(0.01f)] private float _width = 0.2f;
     [SerializeField, Min(1)] private int _cornerSegments = 8;
@@ -31,7 +35,7 @@ public class CableRenderer : MonoBehaviour
     public Color InactiveArrowColor
     {
         get => _inactiveArrowColor;
-        set =>  _inactiveArrowColor = value;
+        set => _inactiveArrowColor = value;
     }
 
     public Color ActiveCableColor
@@ -81,6 +85,9 @@ public class CableRenderer : MonoBehaviour
         _meshFilter = GetComponent<MeshFilter>();
         _meshRenderer = GetComponent<MeshRenderer>();
 
+        _meshRenderer.sortingLayerName = _sortingLayerName;
+        _meshRenderer.sortingOrder = _sortingOrder;
+
         _mesh = new()
         {
             name = "Cable Mesh"
@@ -98,10 +105,20 @@ public class CableRenderer : MonoBehaviour
         if (_mesh == null)
             Initialize();
 
-        Vector2 direction = pointB - pointA;
-        float length = direction.magnitude;
-
         _mesh.Clear();
+
+        _vertices.Clear();
+        _cableTriangles.Clear();
+        _arrowTriangles.Clear();
+
+        Vector3 start = transform.InverseTransformPoint(pointA);
+        Vector3 end = transform.InverseTransformPoint(pointB);
+
+        Vector2 localStart = start;
+        Vector2 localEnd = end;
+
+        Vector2 direction = localEnd - localStart;
+        float length = direction.magnitude;
 
         if (length <= 0.0001f)
             return;
@@ -112,12 +129,6 @@ public class CableRenderer : MonoBehaviour
             -direction.y,
             direction.x
         );
-
-        Vector3 start = transform.InverseTransformPoint(pointA);
-        Vector3 end = transform.InverseTransformPoint(pointB);
-
-        Vector2 localStart = start;
-        Vector2 localEnd = end;
 
         GenerateCable(localStart, localEnd, direction, normal);
 
@@ -211,9 +222,7 @@ public class CableRenderer : MonoBehaviour
             int index = _vertices.Count;
 
             AddVertex(position + normal * halfArrowWidth);
-
             AddVertex(position - normal * halfArrowWidth);
-
             AddVertex(position + direction * actualArrowLength);
 
             _arrowTriangles.Add(index);
@@ -224,9 +233,7 @@ public class CableRenderer : MonoBehaviour
 
     private void AddVertex(Vector2 position)
     {
-        Vector3 localPosition = transform.InverseTransformPoint(position);
-
-        _vertices.Add(localPosition);
+        _vertices.Add(position);
     }
 
     public void SetPowered(bool powered)
@@ -240,7 +247,7 @@ public class CableRenderer : MonoBehaviour
 
     public void UpdateColors()
     {
-        if (_meshRenderer == null)
+        if (_meshRenderer == null || _propertyBlock == null)
             return;
 
         Color cableColor = _isPowered
