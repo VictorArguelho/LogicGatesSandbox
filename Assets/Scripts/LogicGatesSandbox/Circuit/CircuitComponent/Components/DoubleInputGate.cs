@@ -10,11 +10,11 @@ public class DoubleInputGate : CircuitComponent
     private readonly HashSet<uint> _takedIds = new();
     private CircuitComponentCode _code;
 
-    public override void Initialize(CircuitComponentData data, ulong id)
+    public override void Initialize(CircuitData data, ulong id)
     {
         base.Initialize(data, id);
 
-        _code = data.Code;
+        _code = data.ComponentCode;
 
         Interactable.OnMove += _inputA.Moved;
         Interactable.OnMove += _inputB.Moved;

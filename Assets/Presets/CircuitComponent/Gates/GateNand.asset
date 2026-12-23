@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eba0201e206d99c4783f8446fb10053f, type: 3}
+  m_Name: GateNand
+  m_EditorClassIdentifier: Assembly-CSharp::CircuitDataAsset
+  _data:
+    _type: 0
+    _menuImage: {fileID: 21300000, guid: 82a2121bb70b01845b59247e9b0a7fdd, type: 3}
+    _name: Porta NAND
+    _description: "A porta [NAND] (NOT AND) recebe duas entradas e possui uma sa\xEDda. A sa\xEDda desta porta \xE9 verdadeira quando pelo menos uma das entradas \xE9 falsa."
+    _componentCode: 5
+    _compactData:
+      _placeholder: 0
+    _restoreData:
+      _placeholder: 0

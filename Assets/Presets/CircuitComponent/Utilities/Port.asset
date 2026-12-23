@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eba0201e206d99c4783f8446fb10053f, type: 3}
+  m_Name: Port
+  m_EditorClassIdentifier: Assembly-CSharp::CircuitDataAsset
+  _data:
+    _type: 1
+    _menuImage: {fileID: 21300000, guid: 826211b8e5a5c1b40963f8c1875fe8a8, type: 3}
+    _name: Conector
+    _description: "O conector serve como intermedi\xE1rio para sinais. Ele pode ter somente uma entrada e um n\xFAmero ilimitado de sa\xEDdas. O valor de todas as sa\xEDdas \xE9 igual ao valor da entrada."
+    _componentCode: 8
+    _compactData:
+      _placeholder: 0
+    _restoreData:
+      _placeholder: 0
