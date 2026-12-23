@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Selectable))]
-[RequireComponent(typeof(SelectionVisual))]
+[RequireComponent(typeof(SelectionFeedback))]
 public class SignalNode : MonoBehaviour
 {
     public const int NO_LIMIT_CODE = -1;
@@ -21,7 +21,7 @@ public class SignalNode : MonoBehaviour
     public bool CanConnectIn => InputLimit == NO_LIMIT_CODE || _connectedInputs.Count < InputLimit;
     public bool CanConnectOut => OutputLimit == NO_LIMIT_CODE || _connectedOutputs.Count < OutputLimit;
 
-    public event Action<bool> OnStateChange;
+    public event Action<bool> OnSignalChange;
     public event Action<SignalNode> OnDisconnectIn;
     public event Action<SignalNode> OnDisconnectOut;
     public event Action<SignalNode> OnDelete;
@@ -60,10 +60,10 @@ public class SignalNode : MonoBehaviour
             return;
 
         Signal = state;
-        OnStateChange?.Invoke(Signal);
+        OnSignalChange?.Invoke(Signal);
     }
 
-    public void InvertState() =>
+    public void InvertSignal() =>
         SetState(!Signal);
 
     public bool IsConnectedIn(SignalNodeIdentifier identifier) =>
@@ -106,7 +106,7 @@ public class SignalNode : MonoBehaviour
     {
         if (_connectedInputs.Remove(node.Identifier))
         {
-            node.OnStateChange -= SetState;
+            node.OnSignalChange -= SetState;
             node.OnDelete -= DisconnectIn;
             OnDisconnectIn?.Invoke(node);
         }
@@ -127,7 +127,7 @@ public class SignalNode : MonoBehaviour
     {
         _connectedInputs.Add(node.Identifier);
 
-        node.OnStateChange += SetState;
+        node.OnSignalChange += SetState;
         node.OnDelete += DisconnectIn;
 
         SetState(node.Signal);

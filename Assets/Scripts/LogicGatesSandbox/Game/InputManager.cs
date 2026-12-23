@@ -7,6 +7,8 @@ public partial class InputManager : Singleton<InputManager>
 {
     private static Camera _camera;
 
+    public static event Action<ToolCode> OnChangeTool;
+
     public static event Action OnStartSelect;
     public static event Action OnEndSelect;
     public static event Action OnInteract;
@@ -48,6 +50,12 @@ public partial class InputManager : Singleton<InputManager>
 
         if (Input.GetKeyDown(KeyCode.F))
             OnInteract?.Invoke();
+
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+            OnChangeTool?.Invoke(ToolCode.Selection);
+
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+            OnChangeTool?.Invoke(ToolCode.Cable);
     }
 
     private void UpdateMousePositions()

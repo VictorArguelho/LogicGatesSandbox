@@ -20,18 +20,11 @@ public partial class CircuitComponentSpawner : Singleton<CircuitComponentSpawner
 
     private static ulong GetId()
     {
-        var id = GetRandomUlong();
+        var id = IdGenerator.GenerateRandom64();
 
         while (!_takedIds.Add(id))
-            id = GetRandomUlong();
+            id = IdGenerator.GenerateRandom64();
 
         return id;
-    }
-
-    private static ulong GetRandomUlong()
-    {
-        byte[] bytes = new byte[8];
-        RandomNumberGenerator.Fill(bytes);
-        return BitConverter.ToUInt64(bytes, 0);
     }
 }

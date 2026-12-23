@@ -1,22 +1,22 @@
 ﻿using UnityEngine;
 
-[RequireComponent(typeof(SelectionVisual))]
+[RequireComponent(typeof(SelectionFeedback))]
 [RequireComponent(typeof(Interactable))]
 [RequireComponent(typeof(Selectable))]
 public abstract class CircuitComponent : MonoBehaviour
 {
-    private Interactable _interactable;
+    protected Interactable Interactable { get; private set; }
 
     public ulong Id { get; private set; }
 
     protected virtual void Awake() =>
-        _interactable = GetComponent<Interactable>();
+        Interactable = GetComponent<Interactable>();
 
     protected virtual void OnEnable() =>
-        _interactable.OnInteract += OnInteract;
+        Interactable.OnInteract += OnInteract;
 
     protected virtual void OnDisable() =>
-        _interactable.OnInteract -= OnInteract;
+        Interactable.OnInteract -= OnInteract;
 
     public virtual void Initialize(CircuitComponentData data, ulong id) =>
         Id = id;

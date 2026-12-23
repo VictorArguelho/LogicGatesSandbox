@@ -6,21 +6,45 @@ using UnityEngine;
 public class CableRenderer : MonoBehaviour
 {
     [Header("Geometry")]
-    [SerializeField, Min(0.01f)] private float width = 0.2f;
-    [SerializeField, Min(1)] private int cornerSegments = 8;
+    [SerializeField, Min(0.01f)] private float _width = 0.2f;
+    [SerializeField, Min(1)] private int _cornerSegments = 8;
 
     [Header("Arrows")]
-    [SerializeField, Min(0.01f)] private float arrowSpacing = 0.4f;
-    [SerializeField, Min(0.01f)] private float arrowLength = 0.12f;
-    [SerializeField, Range(0.01f, 1f)] private float arrowWidth = 0.5f;
+    [SerializeField, Min(0.01f)] private float _arrowSpacing = 0.4f;
+    [SerializeField, Min(0.01f)] private float _arrowLength = 0.12f;
+    [SerializeField, Range(0.01f, 1f)] private float _arrowWidth = 0.5f;
 
     [Header("Inactive Colors")]
-    [SerializeField] private Color inactiveCableColor = Color.gray;
-    [SerializeField] private Color inactiveArrowColor = new(0.25f, 0.25f, 0.25f);
+    [SerializeField] private Color _inactiveCableColor = Color.gray;
+    [SerializeField] private Color _inactiveArrowColor = new(0.25f, 0.25f, 0.25f);
 
     [Header("Active Colors")]
-    [SerializeField] private Color activeCableColor = Color.blue;
-    [SerializeField] private Color activeArrowColor = Color.cyan;
+    [SerializeField] private Color _activeCableColor = Color.blue;
+    [SerializeField] private Color _activeArrowColor = Color.cyan;
+
+    public Color InactiveCableColor
+    {
+        get => _inactiveCableColor;
+        set => _inactiveCableColor = value;
+    }
+
+    public Color InactiveArrowColor
+    {
+        get => _inactiveArrowColor;
+        set =>  _inactiveArrowColor = value;
+    }
+
+    public Color ActiveCableColor
+    {
+        get => _activeCableColor;
+        set => _activeCableColor = value;
+    }
+
+    public Color ActiveArrowColor
+    {
+        get => _activeArrowColor;
+        set => _activeArrowColor = value;
+    }
 
     private MeshFilter _meshFilter;
     private MeshRenderer _meshRenderer;
@@ -66,6 +90,8 @@ public class CableRenderer : MonoBehaviour
 
         _meshFilter.sharedMesh = _mesh;
     }
+
+    public float GetWidth() => _width;
 
     public void SetPoints(Vector2 pointA, Vector2 pointB)
     {
@@ -114,13 +140,13 @@ public class CableRenderer : MonoBehaviour
         Vector2 normal
     )
     {
-        float radius = width * 0.5f;
+        float radius = _width * 0.5f;
 
         int startIndex = _vertices.Count;
 
-        for (int i = 0; i <= cornerSegments; i++)
+        for (int i = 0; i <= _cornerSegments; i++)
         {
-            float angle = Mathf.PI * i / cornerSegments;
+            float angle = Mathf.PI * i / _cornerSegments;
 
             Vector2 offset =
                 Mathf.Cos(angle) * radius * normal -
@@ -129,9 +155,9 @@ public class CableRenderer : MonoBehaviour
             AddVertex(start + offset);
         }
 
-        for (int i = 0; i <= cornerSegments; i++)
+        for (int i = 0; i <= _cornerSegments; i++)
         {
-            float angle = Mathf.PI * i / cornerSegments;
+            float angle = Mathf.PI * i / _cornerSegments;
 
             Vector2 offset =
                 Mathf.Cos(angle) * radius * -normal +
@@ -163,22 +189,22 @@ public class CableRenderer : MonoBehaviour
         Vector2 normal
     )
     {
-        float halfArrowWidth = width * arrowWidth * 0.5f;
+        float halfArrowWidth = _width * _arrowWidth * 0.5f;
 
-        float maxArrowLength = width * 0.8f;
+        float maxArrowLength = _width * 0.8f;
 
         float actualArrowLength = Mathf.Min(
-            arrowLength,
+            _arrowLength,
             maxArrowLength
         );
 
-        if (actualArrowLength <= 0f || arrowSpacing <= 0f)
+        if (actualArrowLength <= 0f || _arrowSpacing <= 0f)
             return;
 
         for (
-            float distance = arrowSpacing * 0.5f;
-            distance + actualArrowLength < length - width * 0.5f;
-            distance += arrowSpacing)
+            float distance = _arrowSpacing * 0.5f;
+            distance + actualArrowLength < length - _width * 0.5f;
+            distance += _arrowSpacing)
         {
             Vector2 position = start + direction * distance;
 
@@ -212,18 +238,18 @@ public class CableRenderer : MonoBehaviour
         UpdateColors();
     }
 
-    private void UpdateColors()
+    public void UpdateColors()
     {
         if (_meshRenderer == null)
             return;
 
         Color cableColor = _isPowered
-            ? activeCableColor
-            : inactiveCableColor;
+            ? ActiveCableColor
+            : InactiveCableColor;
 
         Color arrowColor = _isPowered
-            ? activeArrowColor
-            : inactiveArrowColor;
+            ? ActiveArrowColor
+            : InactiveArrowColor;
 
         _propertyBlock.Clear();
         _propertyBlock.SetColor(BaseColor, cableColor);

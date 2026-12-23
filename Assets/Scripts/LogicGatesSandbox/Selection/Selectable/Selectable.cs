@@ -1,10 +1,10 @@
 using System;
 using UnityEngine;
 
-[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(ISelectionBounds))]
 public class Selectable : MonoBehaviour
 {
-    private SpriteRenderer _renderer;
+    private ISelectionBounds _bounds;
 
     public bool IsSelected { get; private set; }
 
@@ -13,7 +13,7 @@ public class Selectable : MonoBehaviour
     public event Action<Selectable> OnDelete;
 
     private void Awake() =>
-        _renderer = GetComponent<SpriteRenderer>();
+        _bounds = GetComponent<ISelectionBounds>();
 
     private void OnEnable() =>
         SelectionManager.RegisterSelectable(this);
@@ -53,5 +53,5 @@ public class Selectable : MonoBehaviour
         GetBounds().Intersects(bounds);
 
     private Bounds GetBounds() =>
-        _renderer.bounds;
+        _bounds.GetBounds();
 }

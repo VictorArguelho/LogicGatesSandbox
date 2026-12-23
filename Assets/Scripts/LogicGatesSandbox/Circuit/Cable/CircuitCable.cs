@@ -2,7 +2,6 @@
 
 [RequireComponent(typeof(Cable))]
 [RequireComponent(typeof(Selectable))]
-[RequireComponent(typeof(SelectionVisual))]
 public class CircuitCable : MonoBehaviour
 {
     private Cable _cable;
@@ -37,7 +36,7 @@ public class CircuitCable : MonoBehaviour
         _output.OnDisconnectOut += HandleOutDisconnected;
         _input.OnDisconnectIn += HandleInDisconnected;
 
-        _output.OnStateChange += _cable.SetSignal;
+        _output.OnSignalChange += _cable.SetSignal;
     }
 
     private void HandleOutDisconnected(SignalNode input)
@@ -65,7 +64,7 @@ public class CircuitCable : MonoBehaviour
         _output.OnDisconnectOut -= HandleOutDisconnected;
         _input.OnDisconnectIn -= HandleInDisconnected;
 
-        _output.OnStateChange -= _cable.SetSignal;
+        _output.OnSignalChange -= _cable.SetSignal;
     }
 
     private void RefreshPoints()
