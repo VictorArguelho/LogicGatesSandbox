@@ -1,19 +1,17 @@
 using System;
 using UnityEngine;
 
-[RequireComponent(typeof(ISelectionBounds))]
 public class Selectable : MonoBehaviour
 {
-    private ISelectionBounds _bounds;
+    [SerializeField] private SelectionBounds _bounds;
+
+    private bool _isDeleted = false;
 
     public bool IsSelected { get; private set; }
 
     public event Action OnSelected;
     public event Action OnDeselected;
     public event Action<Selectable> OnDelete;
-
-    private void Awake() =>
-        _bounds = GetComponent<ISelectionBounds>();
 
     private void OnEnable() =>
         SelectionManager.RegisterSelectable(this);
@@ -42,6 +40,10 @@ public class Selectable : MonoBehaviour
 
     public void Delete()
     {
+        if (_isDeleted)
+            return;
+
+        _isDeleted = true;
         OnDelete?.Invoke(this);
         Destroy(gameObject);
     }

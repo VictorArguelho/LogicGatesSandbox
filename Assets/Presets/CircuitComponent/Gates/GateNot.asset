@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: GateNot
   m_EditorClassIdentifier: Assembly-CSharp::CircuitDataAsset
   _data:
-    _type: 0
     _menuImage: {fileID: 21300000, guid: 61e204a5baf40a743ac5f25817049ac5, type: 3}
+    _previewScale: 1
     _name: Porta NOT
     _description: "A porta [NOT] recebe uma entrada e possui uma sa\xEDda. A sa\xEDda desta porta \xE9 o valor oposto ao da entrada."
-    _componentCode: 3
-    _compactData:
-      _placeholder: 0
+    _type: 0
+    _elementData:
+      _type: 0
+      _componentCode: 3
+      _compactData:
+        _placeholder: 0
     _restoreData:
-      _placeholder: 0
+      _elements: []
+      _cables: []

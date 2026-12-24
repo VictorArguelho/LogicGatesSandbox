@@ -4,22 +4,34 @@ using UnityEngine;
 [AutoStaticsCleanup]
 public partial class CircuitSpawner : Singleton<CircuitSpawner>
 {
-    public static void Spawn(CircuitData data, Vector2 position)
+    public static void SpawnCircuit(CircuitData data, Vector2 position)
     {
         switch (data.Type)
         {
-            case CircuitType.Gate or CircuitType.Utility:
-                CircuitComponentSpawner.Spawn(data.ComponentCode, position);
+            case CircuitType.Gate or CircuitType.Utility or CircuitType.Compact:
+                SpawnElement(data.ElementData, position);
                 break;
 
-            case CircuitType.Compact:
-                CircuitCompactSpawner.Spawn(data.CompactData, position);
-                break;
-
-            case CircuitType.Saved:
-                CircuitSavedSpawner.Spawn(data.RestoreData, position);
+            case CircuitType.Restore:
+                SpawnRestore(data.RestoreData, position);
                 break;
         }
     }
 
+    public static IElement SpawnElement(ElementData data, Vector2 position)
+    {
+        switch (data.Type)
+        {
+            case CircuitType.Gate or CircuitType.Utility:
+                return ComponentSpawner.Spawn(data, position);
+
+            case CircuitType.Compact:
+                return CompactSpawner.Spawn(data, position);
+        }
+
+        return null;
+    }
+
+    public static void SpawnRestore(CircuitRestoreData data, Vector2 position) =>
+        RestoreSpawner.Spawn(data, position);
 }

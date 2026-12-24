@@ -1,16 +1,16 @@
 ﻿using UnityEngine;
 
 [RequireComponent(typeof(Cable))]
-public class CableSelectionResponse : MonoBehaviour, ISelectionResponse
+public class CableSelectionResponse : SelectionResponse
 {
     private Cable _cable;
 
     private void Awake() =>
         _cable = GetComponent<Cable>();
 
-    public void OnSelected() =>
-        _cable.SetColorsAlpha(ISelectionResponse.SELECTED_ALPHA_RATIO);
+    public override void OnSelected() =>
+        _cable.SetColorsAlpha(SelectionResponse.SELECTED_ALPHA_RATIO);
 
-    public void OnDeselected() =>
+    public override void OnDeselected() =>
         _cable.SetColorsAlpha(1f);
 }

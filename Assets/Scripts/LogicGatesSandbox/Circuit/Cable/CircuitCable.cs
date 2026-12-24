@@ -2,6 +2,7 @@
 
 [RequireComponent(typeof(Cable))]
 [RequireComponent(typeof(Selectable))]
+[RequireComponent(typeof(Interactable))]
 public class CircuitCable : MonoBehaviour
 {
     private Cable _cable;
@@ -10,12 +11,16 @@ public class CircuitCable : MonoBehaviour
     private SignalNode _output;
     private SignalNode _input;
 
+    public SignalNodeIdentifier OutputIdentifier => _output.Identifier;
+    public SignalNodeIdentifier InputIdentifier => _input.Identifier;
+
     private void Awake()
     {
         _cable = GetComponent<Cable>();
         _selectable = GetComponent<Selectable>();
 
         _selectable.OnDelete += HandleDelete;
+        GetComponent<Interactable>().CanBeMoved = false;
     }
         
 

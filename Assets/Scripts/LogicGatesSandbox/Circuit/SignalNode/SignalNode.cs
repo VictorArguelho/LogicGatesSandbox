@@ -3,32 +3,22 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Selectable))]
-[RequireComponent(typeof(SelectionFeedback))]
 public class SignalNode : MonoBehaviour
 {
-    public const int NO_LIMIT_CODE = -1;
-
-    private readonly HashSet<SignalNodeIdentifier> _connectedInputs = new();
+    private SignalNodeIdentifier? _connectedInput;
     private readonly HashSet<SignalNodeIdentifier> _connectedOutputs = new();
 
     private Selectable _selectable;
 
-    private int _inputLimit = 1;
-
     public SignalNodeIdentifier Identifier { get; private set; }
     public bool Signal { get; private set; } = false;
+    public bool CanHaveOutputs { get; set; } = true;
 
-    public int InputLimit
-    {
-        get => _inputLimit;
-        set => _inputLimit = Mathf.Clamp(value, 0, 1);
-    }
-    public int OutputLimit { get; set; } = NO_LIMIT_CODE;
-
-    public bool CanConnectIn => _connectedInputs.Count < InputLimit;
-    public bool CanConnectOut => OutputLimit == NO_LIMIT_CODE || _connectedOutputs.Count < OutputLimit;
+    public bool CanConnectIn => _connectedInput == null;
+    public bool CanConnectOut => CanHaveOutputs;
 
     public event Action<bool> OnSignalChange;
+    public event Action<bool> OnUpdateSignalVisual;
     public event Action<SignalNode> OnDisconnectIn;
     public event Action<SignalNode> OnDisconnectOut;
     public event Action<SignalNode> OnDelete;
@@ -43,7 +33,7 @@ public class SignalNode : MonoBehaviour
         _selectable.OnDelete += HandleDelete;
         SignalNodeManager.RegisterNodeSelectable(_selectable);
     }
-        
+
 
     private void OnDisable()
     {
@@ -52,8 +42,18 @@ public class SignalNode : MonoBehaviour
         SignalNodeManager.UnregisterNodeSelectable(_selectable);
     }
 
-    public void Initialize(ulong ownerId, uint id) =>
-        Identifier = new(ownerId, id);
+    public void Initialize(ulong ownerId, int index, bool isInput) =>
+        Identifier = new(ownerId, index, isInput);
+
+    public SignalNodeRestoreData GetRestoreData() =>
+        new(
+            Identifier,
+            Signal
+        );
+
+
+    public void Delete() =>
+        _selectable.Delete();
 
     public void Moved() =>
         OnMove?.Invoke();
@@ -61,20 +61,23 @@ public class SignalNode : MonoBehaviour
     public Vector2 GetPosition() =>
         transform.position;
 
-    public void SetSignal(bool state)
+    public void SetSignal(bool state, bool doColaterals = true)
     {
         if (Signal == state)
             return;
 
         Signal = state;
-        OnSignalChange?.Invoke(Signal);
+        OnUpdateSignalVisual?.Invoke(Signal);
+
+        if (doColaterals)
+            OnSignalChange?.Invoke(Signal);
     }
 
     public void InvertSignal() =>
         SetSignal(!Signal);
 
     public bool IsConnectedIn(SignalNodeIdentifier identifier) =>
-        _connectedInputs.Contains(identifier);
+        _connectedInput == identifier;
 
     public bool IsConnectedOut(SignalNodeIdentifier identifier) =>
         _connectedOutputs.Contains(identifier);
@@ -88,7 +91,7 @@ public class SignalNode : MonoBehaviour
         node.DisconnectOut(this);
     }
 
-    public bool TryConnectIn(SignalNode node)
+    public bool TryConnectIn(SignalNode node, bool doColaterals = true)
     {
         if (node == this || !CanConnectIn || IsConnectedIn(node.Identifier))
             return false;
@@ -96,7 +99,7 @@ public class SignalNode : MonoBehaviour
         if (!node.TryConnectOut(this))
             return false;
 
-        ConnectIn(node);
+        ConnectIn(node, doColaterals);
         return true;
     }
 
@@ -111,13 +114,16 @@ public class SignalNode : MonoBehaviour
 
     private void DisconnectIn(SignalNode node)
     {
-        if (_connectedInputs.Remove(node.Identifier))
-        {
-            node.OnSignalChange -= SetSignal;
-            node.OnDelete -= DisconnectIn;
-            OnDisconnectIn?.Invoke(node);
-            SetSignal(false);
-        }
+        if (_connectedInput != node.Identifier)
+            return;
+
+        _connectedInput = null;
+
+        node.OnSignalChange -= HandleInputSignalChange;
+        node.OnDelete -= DisconnectIn;
+
+        OnDisconnectIn?.Invoke(node);
+        SetSignal(false);
     }
 
     private void DisconnectOut(SignalNode node)
@@ -127,17 +133,18 @@ public class SignalNode : MonoBehaviour
             node.OnDelete -= DisconnectOut;
 
             OnDisconnectOut?.Invoke(node);
-        }     
+        }
     }
 
-    private void ConnectIn(SignalNode node)
+    private void ConnectIn(SignalNode node, bool doColaterals = true)
     {
-        _connectedInputs.Add(node.Identifier);
+        _connectedInput = node.Identifier;
 
-        node.OnSignalChange += SetSignal;
+        node.OnSignalChange += HandleInputSignalChange;
         node.OnDelete += DisconnectIn;
 
-        SetSignal(node.Signal);
+        if (doColaterals)
+            SetSignal(node.Signal);
     }
 
     private void ConnectOut(SignalNode node)
@@ -152,6 +159,9 @@ public class SignalNode : MonoBehaviour
         if (CanConnectOut)
             SignalNodeManager.TryStartConnection(this);
     }
+
+    private void HandleInputSignalChange(bool signal) =>
+        SetSignal(signal);
 
     private void HandleDelete(Selectable selectable) =>
         OnDelete?.Invoke(this);

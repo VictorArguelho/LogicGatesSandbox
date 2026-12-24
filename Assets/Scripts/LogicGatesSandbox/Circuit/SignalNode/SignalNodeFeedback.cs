@@ -17,10 +17,10 @@ public class SignalNodeFeedback : MonoBehaviour
     }
 
     private void OnEnable() =>
-        _node.OnSignalChange += HandleChangeSignal;
+        _node.OnUpdateSignalVisual += HandleChangeSignal;
 
     private void OnDisable() =>
-        _node.OnSignalChange -= HandleChangeSignal;
+        _node.OnUpdateSignalVisual -= HandleChangeSignal;
 
     private void HandleChangeSignal(bool value) =>
         _renderer.sprite = value ? _onSprite : _offSprite;

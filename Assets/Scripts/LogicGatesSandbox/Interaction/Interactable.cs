@@ -1,10 +1,9 @@
 ﻿using System;
 using UnityEngine;
 
-[RequireComponent(typeof(Selectable))]
 public class Interactable : MonoBehaviour
 {
-    private Selectable _selectable;
+    [SerializeField] private Selectable _selectable;
 
     private bool _canBeMoved = true;
     private bool _canBeDeleted = true;
@@ -53,9 +52,6 @@ public class Interactable : MonoBehaviour
 
     public event Action OnMove;
     public event Action OnInteract;
-
-    private void Awake() =>
-        _selectable = GetComponent<Selectable>();
 
     private void OnEnable()
     {

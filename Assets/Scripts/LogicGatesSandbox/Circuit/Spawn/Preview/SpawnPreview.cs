@@ -13,15 +13,15 @@
         switch (data.Type)
         {
             case CircuitType.Gate or CircuitType.Utility:
-                ComponentPreview.StartPreview(data.MenuImage);
+                ComponentPreview.StartPreview(data.MenuImage, data.PreviewScale);
                 break;
 
             case CircuitType.Compact:
-                CompactPreview.StartPreview(data.CompactData);
+                CompactPreview.StartPreview(data.ElementData.CompactData);
                 break;
 
-            case CircuitType.Saved:
-                SavedPreview.StartPreview(data.RestoreData);
+            case CircuitType.Restore:
+                RestorePreview.StartPreview(data.RestoreData);
                 break;
         }
     }

@@ -1,17 +1,10 @@
 ﻿using UnityEngine;
 
-[RequireComponent(typeof(ISelectionResponse))]
 [RequireComponent(typeof(Selectable))]
 public class SelectionFeedback : MonoBehaviour
 {
-    private ISelectionResponse _response;
-    private Selectable _selectable;
-    
-    private void Awake()
-    {
-        _response = GetComponent<ISelectionResponse>();
-        _selectable = GetComponent<Selectable>();
-    }
+    [SerializeField] private Selectable _selectable;
+    [SerializeField] private SelectionResponse _response;
 
     private void OnEnable()
     {

@@ -3,6 +3,6 @@ using UnityEngine;
 
 public class ComponentPreview : Singleton<ComponentPreview>
 {
-    public static void StartPreview(Sprite sprite) =>
-        Instance.AddComponent<Preview>().Initialize(sprite, InputManager.MouseWorldPosition);
+    public static void StartPreview(Sprite sprite, float scale) =>
+        Instance.AddComponent<Preview>().Initialize(sprite, scale, InputManager.MouseWorldPosition);
 }

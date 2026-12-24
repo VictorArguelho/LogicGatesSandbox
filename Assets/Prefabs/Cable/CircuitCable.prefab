@@ -170,6 +170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aabf8ae4f4c2ad458a5a9674b842400, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Selectable
+  _bounds: {fileID: 2428553224239049200}
 --- !u!114 &6467016057105101912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -194,6 +195,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 300d4c83b9e4f0e41bdac277fe049b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectionFeedback
+  _selectable: {fileID: 2760850304026887658}
+  _response: {fileID: 6467016057105101912}
 --- !u!114 &8301993112831175946
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206,3 +209,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df829f3afa0e2954cac7746bb9740803, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  _selectable: {fileID: 2760850304026887658}

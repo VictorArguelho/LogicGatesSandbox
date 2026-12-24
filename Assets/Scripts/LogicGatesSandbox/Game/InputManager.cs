@@ -11,6 +11,9 @@ public partial class InputManager : Singleton<InputManager>
     public static event Action OnStartSpawnPreview;
     public static event Action OnSpawn;
 
+    public static event Action OnCopy;
+    public static event Action OnPaste;
+
     public static event Action OnStartSelect;
     public static event Action OnEndSelect;
     public static event Action OnInteract;
@@ -64,6 +67,12 @@ public partial class InputManager : Singleton<InputManager>
 
         if (Input.GetKeyDown(KeyCode.Alpha2))
             OnChangeTool?.Invoke(ToolCode.Cable);
+
+        if (Input.GetKeyUp(KeyCode.C))
+            OnCopy?.Invoke();
+
+        if (Input.GetKeyUp(KeyCode.V))
+            OnPaste?.Invoke();
     }
 
     private void UpdateMousePositions()

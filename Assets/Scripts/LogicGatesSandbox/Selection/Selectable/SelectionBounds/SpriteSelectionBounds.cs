@@ -1,13 +1,9 @@
 ﻿using UnityEngine;
 
-[RequireComponent(typeof(SpriteRenderer))]
-public class SpriteSelectionBounds : MonoBehaviour, ISelectionBounds
+public class SpriteSelectionBounds : SelectionBounds
 {
-    private SpriteRenderer _renderer;
+    [SerializeField] private SpriteRenderer _renderer;
 
-    private void Awake() =>
-        _renderer = GetComponent<SpriteRenderer>();
-
-    public OrientedBounds GetBounds() =>
+    public override OrientedBounds GetBounds() =>
         _renderer.bounds;
 }

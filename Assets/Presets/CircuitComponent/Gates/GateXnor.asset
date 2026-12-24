@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: GateXnor
   m_EditorClassIdentifier: Assembly-CSharp::CircuitDataAsset
   _data:
-    _type: 0
     _menuImage: {fileID: 21300000, guid: 8aabdc4711652434b84f80fcf542dda8, type: 3}
+    _previewScale: 1
     _name: Porta XNOR
     _description: "A porta [XNOR] (NOT XOR) recebe duas entradas e possui uma sa\xEDda. A sa\xEDda desta porta \xE9 verdadeira quando as entradas s\xE3o iguais."
-    _componentCode: 7
-    _compactData:
-      _placeholder: 0
+    _type: 0
+    _elementData:
+      _type: 0
+      _componentCode: 7
+      _compactData:
+        _placeholder: 0
     _restoreData:
-      _placeholder: 0
+      _elements: []
+      _cables: []

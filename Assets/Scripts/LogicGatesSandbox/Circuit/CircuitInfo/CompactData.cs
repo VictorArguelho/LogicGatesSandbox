@@ -2,7 +2,7 @@
 using UnityEngine;
 
 [Serializable]
-public struct CircuitRestoreData
+public struct CompactData
 {
     [SerializeField] int _placeholder;
 }

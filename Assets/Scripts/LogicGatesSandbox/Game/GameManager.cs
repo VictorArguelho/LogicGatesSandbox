@@ -7,7 +7,7 @@
     }
 
     private void HandleSpawn() =>
-        CircuitSpawner.Spawn(
+        CircuitSpawner.SpawnCircuit(
             CircuitMenu.CurrentSelected, 
             InputManager.MouseWorldPosition
         );

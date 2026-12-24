@@ -26,6 +26,12 @@ public partial class SignalNodeManager : Singleton<SignalNodeManager>
     public static void UnregisterNodeSelectable(Selectable nodeSelectable) =>
         _nodesSelectable.Remove(nodeSelectable);
 
+    public static void Connect(SignalNode output, SignalNode input, bool doColaterals = true)
+    {
+        if (input.TryConnectIn(output, doColaterals))
+            OnConnect?.Invoke(output, input);
+    }
+
     public static void Disconnect(SignalNode output, SignalNode input)
     {
         if (!output.IsConnectedOut(input.Identifier) || !input.IsConnectedIn(output.Identifier))

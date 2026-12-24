@@ -110,6 +110,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ef4383d0987e8941ab13563faa179ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSelectionBounds
+  _renderer: {fileID: 6286050125681079697}
 --- !u!114 &2156940422841330291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122,6 +123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72e0fc416d96f1d409a8f84dbd065026, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSelectionResponse
+  _renderer: {fileID: 6286050125681079697}
 --- !u!114 &8733605227570233801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,6 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aabf8ae4f4c2ad458a5a9674b842400, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Selectable
+  _bounds: {fileID: 2018600420488464310}
 --- !u!114 &7474423403679113738
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,6 +149,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 300d4c83b9e4f0e41bdac277fe049b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectionFeedback
+  _selectable: {fileID: 8733605227570233801}
+  _response: {fileID: 2156940422841330291}
 --- !u!114 &7169910438704888318
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -282,6 +287,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ef4383d0987e8941ab13563faa179ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSelectionBounds
+  _renderer: {fileID: 5146613060559429229}
 --- !u!114 &5319787009141569016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294,6 +300,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72e0fc416d96f1d409a8f84dbd065026, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSelectionResponse
+  _renderer: {fileID: 5146613060559429229}
 --- !u!114 &8043670586661114997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -306,6 +313,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aabf8ae4f4c2ad458a5a9674b842400, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Selectable
+  _bounds: {fileID: 6892778071394442493}
 --- !u!114 &6685118713029484377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -318,6 +326,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 300d4c83b9e4f0e41bdac277fe049b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectionFeedback
+  _selectable: {fileID: 8043670586661114997}
+  _response: {fileID: 5319787009141569016}
 --- !u!114 &3632049076279777633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -457,6 +467,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ef4383d0987e8941ab13563faa179ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSelectionBounds
+  _renderer: {fileID: 3044790895924421263}
 --- !u!114 &3484333326010574188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -469,6 +480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72e0fc416d96f1d409a8f84dbd065026, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSelectionResponse
+  _renderer: {fileID: 3044790895924421263}
 --- !u!114 &7252040566517492200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -481,6 +493,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aabf8ae4f4c2ad458a5a9674b842400, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Selectable
+  _bounds: {fileID: 6613557676076067141}
 --- !u!114 &105514509562218660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -493,6 +506,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 300d4c83b9e4f0e41bdac277fe049b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectionFeedback
+  _selectable: {fileID: 7252040566517492200}
+  _response: {fileID: 3484333326010574188}
 --- !u!114 &7645817852954927697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -505,6 +520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df829f3afa0e2954cac7746bb9740803, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  _selectable: {fileID: 7252040566517492200}
 --- !u!114 &4688715192613914382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -517,6 +533,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00f17d6f5e8f085448f93cb91b312410, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoubleInputGate
+  _selectable: {fileID: 7252040566517492200}
+  _interactable: {fileID: 7645817852954927697}
+  _inputs:
+  - {fileID: 7169910438704888318}
+  - {fileID: 3510322200313513429}
+  _outputs:
+  - {fileID: 3632049076279777633}
   _sprites:
     _items:
     - key: 1
@@ -531,9 +554,6 @@ MonoBehaviour:
       value: {fileID: 21300000, guid: e28cec2af66d70f43afe755b36fdca1d, type: 3}
     - key: 7
       value: {fileID: 21300000, guid: 8aabdc4711652434b84f80fcf542dda8, type: 3}
-  _inputA: {fileID: 7169910438704888318}
-  _inputB: {fileID: 3510322200313513429}
-  _output: {fileID: 3632049076279777633}
 --- !u!1 &8265158647923174174
 GameObject:
   m_ObjectHideFlags: 0
@@ -644,6 +664,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ef4383d0987e8941ab13563faa179ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSelectionBounds
+  _renderer: {fileID: 2083315525865834870}
 --- !u!114 &5001418249790503684
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,6 +677,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72e0fc416d96f1d409a8f84dbd065026, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteSelectionResponse
+  _renderer: {fileID: 2083315525865834870}
 --- !u!114 &7292090483579775427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -668,6 +690,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aabf8ae4f4c2ad458a5a9674b842400, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Selectable
+  _bounds: {fileID: 3607978326598422354}
 --- !u!114 &6842492814741752119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -680,6 +703,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 300d4c83b9e4f0e41bdac277fe049b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectionFeedback
+  _selectable: {fileID: 7292090483579775427}
+  _response: {fileID: 5001418249790503684}
 --- !u!114 &3510322200313513429
 MonoBehaviour:
   m_ObjectHideFlags: 0

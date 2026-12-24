@@ -3,18 +3,19 @@ using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 [AutoStaticsCleanup]
-public partial class CircuitComponentSpawner : Singleton<CircuitComponentSpawner>
+public partial class ComponentSpawner : Singleton<ComponentSpawner>
 {
     [SerializeField] private CircuitComponent _doubleInputGatePrefab;
     [SerializeField] private SerializableDictionary<CircuitComponentCode, CircuitComponent> _circuitComponentPrefabs;
     private static readonly HashSet<ulong> _takedIds = new();
 
-    public static void Spawn(CircuitComponentCode code, Vector2 position)
+    public static IElement Spawn(ElementData data, Vector2 position)
     {
-        var prefab = Instance.GetPrefab(code);
+        var prefab = Instance.GetPrefab(data.ComponentCode);
 
         var circuitComponent = Instantiate(prefab, position, Quaternion.identity);
-        circuitComponent.Initialize(code, GetId());
+        circuitComponent.Initialize(data, GetId());
+        return circuitComponent;
     }
 
     private CircuitComponent GetPrefab(CircuitComponentCode code)

@@ -1,15 +1,11 @@
 ﻿using UnityEngine;
 
-[RequireComponent(typeof(SpriteRenderer))]
-public class SpriteSelectionResponse : MonoBehaviour, ISelectionResponse
+public class SpriteSelectionResponse : SelectionResponse
 {
-    private const float RATIO = ISelectionResponse.SELECTED_ALPHA_RATIO;
-    private SpriteRenderer _renderer;
+    private const float RATIO = SELECTED_ALPHA_RATIO;
+    [SerializeField] private SpriteRenderer _renderer;
 
-    private void Awake() =>
-        _renderer = GetComponent<SpriteRenderer>();
-
-    public void OnSelected() =>
+    public override void OnSelected() =>
         _renderer.color = new(
             _renderer.color.r * RATIO,
             _renderer.color.g * RATIO,
@@ -17,7 +13,7 @@ public class SpriteSelectionResponse : MonoBehaviour, ISelectionResponse
             RATIO
         );
 
-    public void OnDeselected() =>
+    public override void OnDeselected() =>
         _renderer.color = new(
             _renderer.color.r / RATIO,
             _renderer.color.g / RATIO,

@@ -12,10 +12,11 @@ public class Preview : MonoBehaviour
 
     private GameObject _previewObject;
 
-    public void Initialize(Sprite sprite, Vector2 startPosition)
+    public void Initialize(Sprite sprite, float scale, Vector2 startPosition)
     {
         _previewObject = new GameObject("Preview");
         _previewObject.transform.position = startPosition;
+        _previewObject.transform.localScale = Vector2.one * scale;
 
         var renderer = _previewObject.AddComponent<SpriteRenderer>();
         renderer.sprite = sprite;

@@ -311,6 +311,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 809e1f5caedfda74585834ff8309be77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolManager
+--- !u!1 &29916466
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 29916467}
+  - component: {fileID: 29916468}
+  m_Layer: 0
+  m_Name: Clipboard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &29916467
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29916466}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 107813723}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &29916468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29916466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1314a242035d066498f6fc24251e79dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Clipboard
 --- !u!1 &44634939
 GameObject:
   m_ObjectHideFlags: 0
@@ -527,6 +571,7 @@ Transform:
   - {fileID: 356641192}
   - {fileID: 21856160}
   - {fileID: 570852370}
+  - {fileID: 29916467}
   - {fileID: 582963581}
   - {fileID: 92106913}
   - {fileID: 498903334}
@@ -2879,7 +2924,7 @@ GameObject:
   - component: {fileID: 1451751685}
   - component: {fileID: 1451751686}
   m_Layer: 0
-  m_Name: CircuitComponentSpawner
+  m_Name: ComponentSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2918,7 +2963,7 @@ MonoBehaviour:
     - key: 3
       value: {fileID: 5245440603063291505, guid: 6ae57be402ca1ad4488fa469b9ceda28, type: 3}
     - key: 9
-      value: {fileID: 232432166296453077, guid: 1479b65f86a08f644be880fc807d1f5f, type: 3}
+      value: {fileID: 1153145414101736132, guid: 4abf829ad95323646b24ae18de257905, type: 3}
 --- !u!1 &1511647740
 GameObject:
   m_ObjectHideFlags: 0

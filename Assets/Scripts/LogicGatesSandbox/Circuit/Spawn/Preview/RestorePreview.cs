@@ -1,4 +1,4 @@
-﻿public class SavedPreview : Singleton<SavedPreview>
+﻿public class RestorePreview : Singleton<RestorePreview>
 {
     public static void StartPreview(CircuitRestoreData data)
     {

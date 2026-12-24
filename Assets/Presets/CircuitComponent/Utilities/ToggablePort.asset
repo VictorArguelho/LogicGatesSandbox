@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: ToggablePort
   m_EditorClassIdentifier: Assembly-CSharp::CircuitDataAsset
   _data:
-    _type: 1
     _menuImage: {fileID: 21300000, guid: 3c6e4f70202f69c4fa815a512f7556e9, type: 3}
+    _previewScale: 0.6
     _name: "Conector Ativ\xE1vel"
     _description: "O conector ativ\xE1vel permite enviar um sinal desejado. Ele n\xE3o possui entradas e pode ter um n\xFAmero ilimitado de sa\xEDdas. O valor de todas as sa\xEDdas \xE9 igual ao valor definido no conector."
-    _componentCode: 9
-    _compactData:
-      _placeholder: 0
+    _type: 1
+    _elementData:
+      _type: 1
+      _componentCode: 9
+      _compactData:
+        _placeholder: 0
     _restoreData:
-      _placeholder: 0
+      _elements: []
+      _cables: []
