@@ -306,7 +306,7 @@ MonoBehaviour:
     m_Value: 1
   m_Quality:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   m_Intensity:
     m_OverrideState: 1
     m_Value: 0.4
@@ -321,10 +321,10 @@ MonoBehaviour:
     m_Value: 100
   m_SampleCount:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   m_Downsample:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   m_AfterOpaque:
     m_OverrideState: 1
     m_Value: 0
@@ -515,7 +515,7 @@ MonoBehaviour:
     m_Value: 1
   leakReductionMode:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 1
   minValidDotProductValue:
     m_OverrideState: 1
     m_Value: 0.1
@@ -783,13 +783,13 @@ MonoBehaviour:
     m_Value: 1
   lightTransportMultiBounce:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   lightTransportBouncePatchAllocation:
     m_OverrideState: 1
     m_Value: 0
   lightTransportSampleCount:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 1
   lightTransportRenderingLayerMask:
     m_OverrideState: 1
     m_Value:
@@ -797,22 +797,22 @@ MonoBehaviour:
       m_Bits: 4294967295
   lightTransportDefragCount:
     m_OverrideState: 1
-    m_Value: 4
+    m_Value: 2
   lightTransportWarmupSampleMultiplier:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 1
   lightTransportPunctualLightCandidateCount:
     m_OverrideState: 1
-    m_Value: 4
+    m_Value: 2
   lightTransportRayTracingNormalBias:
     m_OverrideState: 1
     m_Value: 0
   patchFilteringTemporalSmoothing:
     m_OverrideState: 1
-    m_Value: 0.8
+    m_Value: 0.9
   patchFilteringSpatialEnabled:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   patchFilteringSpatialSampleCount:
     m_OverrideState: 1
     m_Value: 4
@@ -824,16 +824,16 @@ MonoBehaviour:
     m_Value: 1
   screenFilteringLookupSampleCount:
     m_OverrideState: 1
-    m_Value: 4
+    m_Value: 2
   screenFilteringDenoisingPassCount:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 1
   volumeSize:
     m_OverrideState: 1
     m_Value: 128
   volumeResolution:
     m_OverrideState: 1
-    m_Value: 32
+    m_Value: 16
   volumeCascadeCount:
     m_OverrideState: 1
     m_Value: 4

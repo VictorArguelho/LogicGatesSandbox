@@ -16,6 +16,7 @@ public partial class SelectionController : Singleton<SelectionController>
     {
         InputManager.OnStartSelect += HandleStartSelect;
         InputManager.OnEndSelect += HandleEndSelect;
+        ToolManager.OnToolChange += (tool) => DeselectAll();
     }
 
     private void OnDestroy()
