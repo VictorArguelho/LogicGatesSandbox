@@ -14,7 +14,6 @@ public partial class InputManager : Singleton<InputManager>
     public static event Action OnStartPastePreview;
     public static event Action OnEndPastePreview;
 
-
     public static event Action OnCopy;
     public static event Action OnPaste;
     public static event Action OnSpawn;
@@ -184,6 +183,10 @@ public partial class InputManager : Singleton<InputManager>
             OnEndPastePreview?.Invoke();
         }
 
-        _isSelecting = false;
+        if (_isSelecting)
+        {
+            _isSelecting = false;
+            OnEndSelect?.Invoke();
+        }
     }
 }
