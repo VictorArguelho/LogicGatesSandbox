@@ -21,6 +21,6 @@ public partial class InteractionManager : Singleton<InteractionManager>
     private void HandleMouseMove()
     {
         if (InputManager.IsDragging)
-            OnDrag?.Invoke(InputManager.MouseWordlTranslation);
+            OnDrag?.Invoke(InputManager.MouseWorldTranslation);
     }
 }

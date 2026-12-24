@@ -48,5 +48,5 @@ public class Preview : MonoBehaviour
     }
 
     private void HandleMouseMoved() =>
-        _previewObject.transform.position += (Vector3)InputManager.MouseWordlTranslation;
+        _previewObject.transform.position += (Vector3)InputManager.MouseWorldTranslation;
 }
