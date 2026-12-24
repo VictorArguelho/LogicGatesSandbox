@@ -53,6 +53,9 @@ TagManager:
   - name: Cables
     uniqueID: 492588735
     locked: 0
+  - name: Preview
+    uniqueID: 4185936531
+    locked: 0
   - name: Selection
     uniqueID: 3545316425
     locked: 0

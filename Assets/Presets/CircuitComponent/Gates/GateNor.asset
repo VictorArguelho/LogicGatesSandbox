@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitDataAsset
   _data:
     _menuImage: {fileID: 21300000, guid: e28cec2af66d70f43afe755b36fdca1d, type: 3}
-    _previewScale: 1
     _name: Porta NOR
     _description: "A porta [NOR] (NOT OR) recebe duas entradas e possui uma sa\xEDda. A sa\xEDda desta porta \xE9 verdadeira somente quando ambas as entradas s\xE3o falsas."
     _type: 0
     _elementData:
+      _previewImage: {fileID: 21300000, guid: e28cec2af66d70f43afe755b36fdca1d, type: 3}
+      _previewScale: 1
       _type: 0
       _componentCode: 6
       _compactData:

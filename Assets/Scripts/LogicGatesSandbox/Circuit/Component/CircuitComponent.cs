@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Mono.Cecil.Cil;
+using UnityEngine;
 
 public abstract class CircuitComponent : MonoBehaviour, IElement
 {
@@ -9,6 +10,8 @@ public abstract class CircuitComponent : MonoBehaviour, IElement
     [Header("SignalNodes")]
     [SerializeField] protected SignalNode[] _inputs;
     [SerializeField] protected SignalNode[] _outputs;
+
+    protected CircuitComponentCode Code { get; private set; }
 
     public ulong Id { get; private set; }
     public ElementData Data { get; private set; }
@@ -25,6 +28,7 @@ public abstract class CircuitComponent : MonoBehaviour, IElement
     {
         Data = data;
         Id = id;
+        Code = data.ComponentCode;
 
         SetupInputSignalNodes(_inputs);
         SetupOutputSignalNodes(_outputs);

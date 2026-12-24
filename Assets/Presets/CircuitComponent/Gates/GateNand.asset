@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitDataAsset
   _data:
     _menuImage: {fileID: 21300000, guid: 82a2121bb70b01845b59247e9b0a7fdd, type: 3}
-    _previewScale: 1
     _name: Porta NAND
     _description: "A porta [NAND] (NOT AND) recebe duas entradas e possui uma sa\xEDda. A sa\xEDda desta porta \xE9 verdadeira quando pelo menos uma das entradas \xE9 falsa."
     _type: 0
     _elementData:
+      _previewImage: {fileID: 21300000, guid: 82a2121bb70b01845b59247e9b0a7fdd, type: 3}
+      _previewScale: 1
       _type: 0
       _componentCode: 5
       _compactData:

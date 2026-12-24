@@ -6,7 +6,6 @@ public struct CircuitData
 {
     [Header("Information")]
     [SerializeField] private Sprite _menuImage;
-    [SerializeField] private float _previewScale;
     [SerializeField] private string _name;
     [TextArea][SerializeField] private string _description;
 
@@ -16,7 +15,6 @@ public struct CircuitData
     [SerializeField] private CircuitRestoreData _restoreData;
 
     public readonly Sprite MenuImage => _menuImage;
-    public readonly float PreviewScale => _previewScale;
     public readonly string Name => _name;
     public readonly string Description => _description;
 
@@ -26,7 +24,6 @@ public struct CircuitData
 
     public CircuitData(
         Sprite menuImage,
-        float previewScale,
         string name,
         string description,
 
@@ -35,7 +32,6 @@ public struct CircuitData
     )
     {
         _menuImage = menuImage;
-        _previewScale = previewScale;
         _name = name;
         _description = description;
 
@@ -46,7 +42,6 @@ public struct CircuitData
 
     public CircuitData(
         Sprite menuImage,
-        float previewScale,
         string name,
         string description,
 
@@ -55,7 +50,6 @@ public struct CircuitData
     )
     {
         _menuImage = menuImage;
-        _previewScale = previewScale;
         _name = name;
         _description = description;
 

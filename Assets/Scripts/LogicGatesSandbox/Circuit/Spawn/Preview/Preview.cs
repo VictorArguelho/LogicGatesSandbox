@@ -11,19 +11,27 @@ public class Preview : MonoBehaviour
         );
 
     private GameObject _previewObject;
+    private bool _isSpawn;
 
-    public void Initialize(Sprite sprite, float scale, Vector2 startPosition)
+    public void Initialize(ElementData data, Vector2 startPosition, bool isSpawn)
     {
+        _isSpawn = isSpawn;
+
         _previewObject = new GameObject("Preview");
         _previewObject.transform.position = startPosition;
-        _previewObject.transform.localScale = Vector2.one * scale;
+        _previewObject.transform.localScale = Vector2.one * data.PreviewScale;
 
         var renderer = _previewObject.AddComponent<SpriteRenderer>();
-        renderer.sprite = sprite;
+        renderer.sprite = data.PreviewImage;
         renderer.color = PREVIEW_COLOR;
+        renderer.sortingLayerName = "Preview";
 
         InputManager.OnMouseMove += HandleMouseMoved;
-        InputManager.OnSpawn += EndPreview;
+
+        if (_isSpawn)
+            InputManager.OnEndSpawnPreview += EndPreview;
+        else
+            InputManager.OnEndPastePreview += EndPreview;
     }
 
     private void EndPreview()
@@ -32,7 +40,11 @@ public class Preview : MonoBehaviour
         Destroy(this);
 
         InputManager.OnMouseMove -= HandleMouseMoved;
-        InputManager.OnSpawn -= EndPreview;
+
+        if (_isSpawn)
+            InputManager.OnEndSpawnPreview -= EndPreview;
+        else
+            InputManager.OnEndPastePreview -= EndPreview;
     }
 
     private void HandleMouseMoved() =>

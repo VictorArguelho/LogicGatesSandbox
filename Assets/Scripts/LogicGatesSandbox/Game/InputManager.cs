@@ -9,6 +9,9 @@ public partial class InputManager : Singleton<InputManager>
 
     public static event Action<ToolCode> OnChangeTool;
     public static event Action OnStartSpawnPreview;
+    public static event Action OnStartPastePreview;
+    public static event Action OnEndSpawnPreview;
+    public static event Action OnEndPastePreview;
     public static event Action OnSpawn;
 
     public static event Action OnCopy;
@@ -60,6 +63,9 @@ public partial class InputManager : Singleton<InputManager>
             OnStartSpawnPreview?.Invoke();
 
         if (Input.GetKeyUp(KeyCode.E))
+            OnEndSpawnPreview?.Invoke();
+
+        if (Input.GetKeyUp(KeyCode.E))
             OnSpawn?.Invoke();
 
         if (Input.GetKeyDown(KeyCode.Alpha1))
@@ -70,6 +76,12 @@ public partial class InputManager : Singleton<InputManager>
 
         if (Input.GetKeyUp(KeyCode.C))
             OnCopy?.Invoke();
+
+        if (Input.GetKeyDown(KeyCode.V))
+            OnStartPastePreview?.Invoke();
+
+        if (Input.GetKeyUp(KeyCode.V))
+            OnEndPastePreview?.Invoke();
 
         if (Input.GetKeyUp(KeyCode.V))
             OnPaste?.Invoke();

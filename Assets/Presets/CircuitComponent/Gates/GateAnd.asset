@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitDataAsset
   _data:
     _menuImage: {fileID: 21300000, guid: 03e7021c92844d84d809999888afab47, type: 3}
-    _previewScale: 1
     _name: Porta AND
     _description: "A porta [AND] recebe duas entradas e possui uma sa\xEDda. A sa\xEDda desta porta \xE9 verdadeira somente quando ambas as entradas s\xE3o verdadeiras."
     _type: 0
     _elementData:
+      _previewImage: {fileID: 21300000, guid: 03e7021c92844d84d809999888afab47, type: 3}
+      _previewScale: 1
       _type: 0
       _componentCode: 1
       _compactData:

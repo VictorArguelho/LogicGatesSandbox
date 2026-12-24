@@ -16,6 +16,9 @@ public partial class Clipboard : Singleton<Clipboard>
         InputManager.OnPaste += HandlePaste;
     }
 
+    public static CircuitRestoreData GetRestoreData() =>
+        _restoreData;
+
     private static void HandleCopy()
     {
         var selecteds = SelectionController.GetAllSelected();
