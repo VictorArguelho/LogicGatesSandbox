@@ -1,5 +1,7 @@
 ﻿using Mono.Cecil.Cil;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.Windows;
 
 public abstract class CircuitComponent : MonoBehaviour, IElement
 {
@@ -10,6 +12,7 @@ public abstract class CircuitComponent : MonoBehaviour, IElement
     [Header("SignalNodes")]
     [SerializeField] protected SignalNode[] _inputs;
     [SerializeField] protected SignalNode[] _outputs;
+    [SerializeField] protected SignalNode[] _bidirectional;
 
     protected CircuitComponentCode Code { get; private set; }
 
@@ -30,54 +33,59 @@ public abstract class CircuitComponent : MonoBehaviour, IElement
         Id = id;
         Code = data.ComponentCode;
 
-        SetupInputSignalNodes(_inputs);
-        SetupOutputSignalNodes(_outputs);
+        SetupSignalNodes();
 
         if (_inputs.Length > 0)
             OnInputNodeChange(_inputs[0].Signal);
     }
 
-    public SignalNode GetSignalNode(int index, bool isInput) =>
-        isInput ? _inputs[index] : _outputs[index];
+    public SignalNode GetSignalNode(int index, SignalNodeType type)
+    {
+        if (type == SignalNodeType.Input)
+            return _inputs[index];
+
+        if (type == SignalNodeType.Output)
+            return _outputs[index];
+
+        if (type == SignalNodeType.Bidirectional)
+            return _bidirectional[index];
+
+        return null;
+    }
 
     protected virtual void OnInteract() { }
     protected virtual void OnInputNodeChange(bool signal) { }
 
-    private void SetupInputSignalNodes(SignalNode[] nodes)
+    private void SetupSignalNodes()
     {
-        for (int i = 0; i < nodes.Length; i++)
-            SetupSignalGate(nodes[i], i, false);
+        for (int i = 0; i < _inputs.Length; i++)
+            SetupSignalGate(_inputs[i], i, SignalNodeType.Input);
+
+        for (int i = 0; i < _outputs.Length; i++)
+            SetupSignalGate(_outputs[i], i, SignalNodeType.Output);
+
+        for (int i = 0; i < _bidirectional.Length; i++)
+            SetupSignalGate(_bidirectional[i], i, SignalNodeType.Bidirectional);
     }
 
-    private void SetupOutputSignalNodes(SignalNode[] nodes)
-    {
-        for (int i = 0; i < nodes.Length; i++)
-            SetupSignalGate(nodes[i], i, true);
-    }
-
-    private void SetupSignalGate(SignalNode node, int index, bool isOutput)
+    private void SetupSignalGate(
+        SignalNode node, 
+        int index, 
+        SignalNodeType type
+    )
     {
         _interactable.OnMove += node.Moved;
         _selectable.OnDelete += (selectable) => node.Delete();
-        node.CanHaveOutputs = isOutput;
-        node.Initialize(Id, index, !isOutput);
+        node.Initialize(Id, index, type);
 
-        if (!isOutput)
+        if (type == SignalNodeType.Input || type == SignalNodeType.Bidirectional)
             node.OnSignalChange += OnInputNodeChange;
     }
 
-    private SignalNodeRestoreData[] GetSignalNodesRestoreData()
-    {
-        var inputsCount = _inputs.Length;
-        var signalNodesCount = _inputs.Length + _outputs.Length;
-        var restoreDatas = new SignalNodeRestoreData[signalNodesCount];
-
-        for (int i = 0; i < inputsCount; i++)
-            restoreDatas[i] = _inputs[i].GetRestoreData();
-
-        for (int i = inputsCount; i < signalNodesCount; i++)
-            restoreDatas[i] = _outputs[i - inputsCount].GetRestoreData();
-
-        return restoreDatas;
-    }
+    private SignalNodeRestoreData[] GetSignalNodesRestoreData() =>
+        _inputs
+        .Concat(_outputs)
+        .Concat(_bidirectional)
+        .Select(node => node.GetRestoreData())
+        .ToArray();
 }

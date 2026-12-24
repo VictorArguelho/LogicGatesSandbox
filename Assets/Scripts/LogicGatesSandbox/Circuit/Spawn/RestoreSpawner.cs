@@ -31,7 +31,7 @@ public partial class RestoreSpawner
 
             var node = element.GetSignalNode(
                 identifier.Index,
-                identifier.IsInput
+                identifier.Type
             );
 
             node.SetSignal(nodeRestore.Signal, false);
@@ -59,7 +59,7 @@ public partial class RestoreSpawner
         if (!_spawnedElements.TryGetValue(identifier.OwnerId, out var element))
             return false;
 
-        node = element.GetSignalNode(identifier.Index, identifier.IsInput);
+        node = element.GetSignalNode(identifier.Index, identifier.Type);
         return true;
     }
 }

@@ -12,9 +12,10 @@ public class SignalNode : MonoBehaviour
 
     public SignalNodeIdentifier Identifier { get; private set; }
     public bool Signal { get; private set; } = false;
-    public bool CanHaveOutputs { get; set; } = true;
+    public bool CanHaveInputs { get; private set; } = true;
+    public bool CanHaveOutputs { get; private set; } = true;
 
-    public bool CanConnectIn => _connectedInput == null;
+    public bool CanConnectIn => _connectedInput == null && CanHaveInputs;
     public bool CanConnectOut => CanHaveOutputs;
 
     public event Action<bool> OnSignalChange;
@@ -42,8 +43,28 @@ public class SignalNode : MonoBehaviour
         SignalNodeManager.UnregisterNodeSelectable(_selectable);
     }
 
-    public void Initialize(ulong ownerId, int index, bool isInput) =>
-        Identifier = new(ownerId, index, isInput);
+    public void Initialize(ulong ownerId, int index, SignalNodeType type)
+    {
+        Identifier = new(ownerId, index, type);
+
+        if (type == SignalNodeType.Input)
+        {
+            CanHaveInputs = true;
+            CanHaveOutputs = false;
+        }
+
+        if (type == SignalNodeType.Output)
+        {
+            CanHaveInputs = false;
+            CanHaveOutputs = true;
+        }
+
+        if (type == SignalNodeType.Bidirectional)
+        {
+            CanHaveInputs = true;
+            CanHaveOutputs = true;
+        }
+    }
 
     public SignalNodeRestoreData GetRestoreData() =>
         new(

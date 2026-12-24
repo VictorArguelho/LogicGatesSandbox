@@ -7,5 +7,5 @@ public interface IElement
     public Vector2 Position { get; }
     public SignalNodeRestoreData[] SignalNodesRestoreData { get; }
 
-    public SignalNode GetSignalNode(int index, bool isInput);
+    public SignalNode GetSignalNode(int index, SignalNodeType type);
 }
