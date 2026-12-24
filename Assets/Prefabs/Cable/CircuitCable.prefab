@@ -15,8 +15,8 @@ GameObject:
   - component: {fileID: 3956570005555836458}
   - component: {fileID: 2500762192158284402}
   - component: {fileID: 2428553224239049200}
-  - component: {fileID: 2760850304026887658}
   - component: {fileID: 6467016057105101912}
+  - component: {fileID: 2760850304026887658}
   - component: {fileID: 6326886652575559086}
   - component: {fileID: 8301993112831175946}
   m_Layer: 0
@@ -158,6 +158,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79ee58abd6440b04fb3c7536c84408f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CableSelectionBounds
+--- !u!114 &6467016057105101912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3942207697784551831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01fc9e6b5435ede4ebef882ad37a9d7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CableSelectionResponse
 --- !u!114 &2760850304026887658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,18 +183,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Selectable
   _bounds: {fileID: 2428553224239049200}
---- !u!114 &6467016057105101912
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3942207697784551831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01fc9e6b5435ede4ebef882ad37a9d7e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CableSelectionResponse
 --- !u!114 &6326886652575559086
 MonoBehaviour:
   m_ObjectHideFlags: 0

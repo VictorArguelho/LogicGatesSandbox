@@ -67,11 +67,14 @@ public class Interactable : MonoBehaviour
         _selectable.OnSelected -= Register;
         _selectable.OnDeselected -= Unregister;
         Unregister();
-    }  
+    }
 
     private void Register()
     {
         Unregister();
+
+        if (!_selectable.IsSelected)
+            return;
 
         if (CanBeMoved)
             InteractionManager.OnDrag += HandleMove;
@@ -105,7 +108,7 @@ public class Interactable : MonoBehaviour
             return;
 
         OnInteract?.Invoke();
-    } 
+    }
 
     private void HandleDelete()
     {

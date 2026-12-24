@@ -152,7 +152,6 @@ public class SignalNode : MonoBehaviour
         if (_connectedOutputs.Remove(node.Identifier))
         {
             node.OnDelete -= DisconnectOut;
-
             OnDisconnectOut?.Invoke(node);
         }
     }
