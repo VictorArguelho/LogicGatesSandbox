@@ -4,9 +4,9 @@
 [RequireComponent(typeof(Interactable))]
 public class ToggablePort : CircuitComponent
 {
-    public override void Initialize(CircuitData data, ulong id)
+    public override void Initialize(CircuitComponentCode code, ulong id)
     {
-        base.Initialize(data, id);
+        base.Initialize(code, id);
 
         var node = GetComponent<SignalNode>();
         var interactable = GetComponent<Interactable>();

@@ -517,6 +517,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00f17d6f5e8f085448f93cb91b312410, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoubleInputGate
+  _sprites:
+    _items:
+    - key: 1
+      value: {fileID: 21300000, guid: 03e7021c92844d84d809999888afab47, type: 3}
+    - key: 2
+      value: {fileID: 21300000, guid: 08c5a5d54f03927428ed867fa70eec22, type: 3}
+    - key: 4
+      value: {fileID: 21300000, guid: a66aa9fcfc897c843a8553edbd057472, type: 3}
+    - key: 5
+      value: {fileID: 21300000, guid: 82a2121bb70b01845b59247e9b0a7fdd, type: 3}
+    - key: 6
+      value: {fileID: 21300000, guid: e28cec2af66d70f43afe755b36fdca1d, type: 3}
+    - key: 7
+      value: {fileID: 21300000, guid: 8aabdc4711652434b84f80fcf542dda8, type: 3}
   _inputA: {fileID: 7169910438704888318}
   _inputB: {fileID: 3510322200313513429}
   _output: {fileID: 3632049076279777633}

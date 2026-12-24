@@ -29,6 +29,8 @@ public partial class CircuitMenu : Singleton<CircuitMenu>
         }
     }
 
+    public static CircuitData CurrentSelected { get; private set; }
+
     protected override void Awake()
     {
         base.Awake();
@@ -49,8 +51,11 @@ public partial class CircuitMenu : Singleton<CircuitMenu>
             Instance.CreateCircuitButton(data);
     }
 
-    public static void HandleCircuitSelected(CircuitData data) =>
+    public static void HandleCircuitSelected(CircuitData data)
+    {
+        CurrentSelected = data;
         OnCircuitSelect?.Invoke(data);
+    }
 
     public static void HandleShowCircuitInfo(CircuitData data) =>
         OnShowCircuitInfo?.Invoke(data);

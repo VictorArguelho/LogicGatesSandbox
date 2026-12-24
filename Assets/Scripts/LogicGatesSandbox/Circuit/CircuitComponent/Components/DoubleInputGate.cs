@@ -1,20 +1,36 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
+[RequireComponent(typeof(SpriteRenderer))]
 public class DoubleInputGate : CircuitComponent
 {
+    [Header("SpritesReferences")]
+    [SerializeField] private SerializableDictionary<CircuitComponentCode, Sprite> _sprites;
+
+    [Header("SignalNodes")]
     [SerializeField] private SignalNode _inputA;
     [SerializeField] private SignalNode _inputB;
     [SerializeField] private SignalNode _output;
 
+    private SpriteRenderer _renderer;
+
     private readonly HashSet<uint> _takedIds = new();
     private CircuitComponentCode _code;
 
-    public override void Initialize(CircuitData data, ulong id)
+    protected override void Awake()
     {
-        base.Initialize(data, id);
+        base.Awake();
+        _renderer = GetComponent<SpriteRenderer>();
+    }
 
-        _code = data.ComponentCode;
+    public override void Initialize(CircuitComponentCode code, ulong id)
+    {
+        base.Initialize(code, id);
+
+        _code = code;
+
+        _renderer.sprite = _sprites.Dictionary[_code];
 
         Interactable.OnMove += _inputA.Moved;
         Interactable.OnMove += _inputB.Moved;

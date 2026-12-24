@@ -18,7 +18,7 @@ public abstract class CircuitComponent : MonoBehaviour
     protected virtual void OnDisable() =>
         Interactable.OnInteract -= OnInteract;
 
-    public virtual void Initialize(CircuitData data, ulong id) =>
+    public virtual void Initialize(CircuitComponentCode code, ulong id) =>
         Id = id;
 
     protected virtual void OnInteract() { }

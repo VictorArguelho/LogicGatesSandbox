@@ -107,7 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CableRenderer
   _sortingLayerName: Cables
   _sortingOrder: 0
-  _width: 0.15
+  _width: 0.1
   _cornerSegments: 8
   _arrowSpacing: 0.6
   _arrowLength: 0.15
