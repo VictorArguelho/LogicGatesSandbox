@@ -3,6 +3,7 @@
 [RequireComponent(typeof(SpriteRenderer))]
 public class SpriteSelectionResponse : MonoBehaviour, ISelectionResponse
 {
+    private const float RATIO = ISelectionResponse.SELECTED_ALPHA_RATIO;
     private SpriteRenderer _renderer;
 
     private void Awake() =>
@@ -10,17 +11,17 @@ public class SpriteSelectionResponse : MonoBehaviour, ISelectionResponse
 
     public void OnSelected() =>
         _renderer.color = new(
-            _renderer.color.r,
-            _renderer.color.g,
-            _renderer.color.b,
-            ISelectionResponse.SELECTED_ALPHA_RATIO
+            _renderer.color.r * RATIO,
+            _renderer.color.g * RATIO,
+            _renderer.color.b * RATIO,
+            RATIO
         );
 
     public void OnDeselected() =>
         _renderer.color = new(
-            _renderer.color.r,
-            _renderer.color.g,
-            _renderer.color.b,
+            _renderer.color.r / RATIO,
+            _renderer.color.g / RATIO,
+            _renderer.color.b / RATIO,
             1f
         );
 }

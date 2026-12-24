@@ -8,6 +8,7 @@ public partial class InputManager : Singleton<InputManager>
     private static Camera _camera;
 
     public static event Action<ToolCode> OnChangeTool;
+    public static event Action OnStartSpawnPreview;
     public static event Action OnSpawn;
 
     public static event Action OnStartSelect;
@@ -53,6 +54,9 @@ public partial class InputManager : Singleton<InputManager>
             OnInteract?.Invoke();
 
         if (Input.GetKeyDown(KeyCode.E))
+            OnStartSpawnPreview?.Invoke();
+
+        if (Input.GetKeyUp(KeyCode.E))
             OnSpawn?.Invoke();
 
         if (Input.GetKeyDown(KeyCode.Alpha1))
