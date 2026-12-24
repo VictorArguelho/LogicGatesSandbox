@@ -24,29 +24,13 @@ public static class RestoreDataCreator
     private static ElementRestoreData GetElementRestoreData(
         IElement element,
         Vector2 relativePosition
-    )
-    {
-        Debug.Log($"Creating RestoreData | ID: {element.Id}");
-
-        var nodes = element.SignalNodesRestoreData;
-
-        foreach (var node in nodes)
-        {
-            Debug.Log(
-                $"Saving Node | ID: {node.Identifier.OwnerId} | " +
-                $"Index: {node.Identifier.Index} | " +
-                $"IsInput: {node.Identifier.IsInput} | " +
-                $"Signal: {node.Signal}"
-            );
-        }
-
-        return new(
+    ) =>
+        new(
             element.Data,
             element.Id,
             element.Position - relativePosition,
-            nodes
+            element.SignalNodesRestoreData
         );
-    }
 
     private static CableRestoreData[] GetCablesRestoreData(CircuitCable[] cables)
     {

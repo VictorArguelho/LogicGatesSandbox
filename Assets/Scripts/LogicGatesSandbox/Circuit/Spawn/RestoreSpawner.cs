@@ -20,12 +20,6 @@ public partial class RestoreSpawner
 
     private static void SpawnElement(ElementRestoreData data, Vector2 position)
     {
-        Debug.Log(
-            $"Type: {data.ElementData.Type} | " +
-            $"Code: {data.ElementData.ComponentCode} | " +
-            $"ID: {data.Id}"
-        );
-
         var element = CircuitSpawner.SpawnElement(
             data.ElementData, 
             position + data.RelativePosition
@@ -40,16 +34,7 @@ public partial class RestoreSpawner
                 identifier.IsInput
             );
 
-            Debug.Log(
-                $"Restoring Node | Index: {identifier.Index} | " +
-                $"IsInput: {identifier.IsInput} | " +
-                $"Saved Signal: {nodeRestore.Signal} | " +
-                $"Before: {node.Signal}"
-            );
-
             node.SetSignal(nodeRestore.Signal, false);
-
-            Debug.Log($"After: {node.Signal}");
         }
 
         _spawnedElements.Add(data.Id, element);

@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using Unity.Scripting.LifecycleManagement;
-using UnityEngine;
 
 [AutoStaticsCleanup]
 public partial class Clipboard : Singleton<Clipboard>
@@ -23,8 +22,6 @@ public partial class Clipboard : Singleton<Clipboard>
     {
         var selecteds = SelectionController.GetAllSelected();
 
-        Debug.Log($"Selected count: {selecteds.Length}");
-
         HashSet<IElement> elements = new();
         List<CircuitCable> cables = new();
 
@@ -39,11 +36,6 @@ public partial class Clipboard : Singleton<Clipboard>
 
             if (cable != null && !cables.Contains(cable))
                 cables.Add(cable);
-
-            Debug.Log(
-                $"Selected: {selected.name} | " +
-                $"Cable: {selected.GetComponentInParent<CircuitCable>()}"
-            );
         }
 
         _restoreData = RestoreDataCreator.Create(
