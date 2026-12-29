@@ -1,7 +1,5 @@
-﻿using Mono.Cecil.Cil;
-using System.Linq;
+﻿using System.Linq;
 using UnityEngine;
-using UnityEngine.Windows;
 
 public abstract class CircuitComponent : MonoBehaviour, IElement
 {
@@ -36,7 +34,7 @@ public abstract class CircuitComponent : MonoBehaviour, IElement
         SetupSignalNodes();
 
         if (_inputs.Length > 0)
-            OnInputNodeChange(_inputs[0].Signal);
+            OnRefreshOutput();
     }
 
     public SignalNode GetSignalNode(int index, SignalNodeType type)
@@ -53,8 +51,13 @@ public abstract class CircuitComponent : MonoBehaviour, IElement
         return null;
     }
 
+    public void Refresh() =>
+        OnRefreshOutput();
+
     protected virtual void OnInteract() { }
-    protected virtual void OnInputNodeChange(bool signal) { }
+    protected virtual void OnInputChange(bool signal, SignalNode node)  =>
+        OnRefreshOutput();
+    protected virtual void OnRefreshOutput() { }
 
     private void SetupSignalNodes()
     {
@@ -79,7 +82,7 @@ public abstract class CircuitComponent : MonoBehaviour, IElement
         node.Initialize(Id, index, type);
 
         if (type == SignalNodeType.Input || type == SignalNodeType.Bidirectional)
-            node.OnSignalChange += OnInputNodeChange;
+            node.OnSignalChange += (signal) => OnInputChange(signal, node);
     }
 
     private SignalNodeRestoreData[] GetSignalNodesRestoreData() =>

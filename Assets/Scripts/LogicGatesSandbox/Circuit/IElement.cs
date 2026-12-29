@@ -8,4 +8,5 @@ public interface IElement
     public SignalNodeRestoreData[] SignalNodesRestoreData { get; }
 
     public SignalNode GetSignalNode(int index, SignalNodeType type);
+    public void Refresh();
 }

@@ -34,7 +34,7 @@ public partial class SignalNodeManager : Singleton<SignalNodeManager>
 
     public static void Disconnect(SignalNode output, SignalNode input)
     {
-        if (!output.IsConnectedOut(input.Identifier) || !input.IsConnectedIn(output.Identifier))
+        if (!output.IsConnectedOut(input) || !input.IsConnectedIn(output))
             return;
 
         output.Disconnect(input);

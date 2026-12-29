@@ -12,8 +12,8 @@ public class DoubleInputGate : CircuitComponent
 
         GetComponent<SpriteRenderer>().sprite = _sprites.Dictionary[Code];
     }
-        
-    protected override void OnInputNodeChange(bool signal) =>
+
+    protected override void OnRefreshOutput() =>
         _outputs[0].SetSignal(Operation());
 
     private bool Operation()

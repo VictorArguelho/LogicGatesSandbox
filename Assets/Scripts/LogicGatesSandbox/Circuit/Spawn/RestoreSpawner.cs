@@ -6,16 +6,21 @@ using UnityEngine;
 public partial class RestoreSpawner
 {
     private static readonly Dictionary<ulong, IElement> _spawnedElements = new();
+    private static CableRestoreData[] _cables;
 
     public static void Spawn(CircuitRestoreData data, Vector2 position)
     {
         _spawnedElements.Clear();
+        _cables = data.Cables;
 
         foreach (var elementRestore in data.Elements)
             SpawnElement(elementRestore, position);
 
         foreach (var cableRestore in data.Cables)
             SpawnCable(cableRestore);
+
+        foreach (var element in _spawnedElements.Values)
+            element.Refresh();
     }
 
     private static void SpawnElement(ElementRestoreData data, Vector2 position)
@@ -34,10 +39,27 @@ public partial class RestoreSpawner
                 identifier.Type
             );
 
-            node.SetSignal(nodeRestore.Signal, false);
+            if (nodeRestore.IsConnectedIn)
+            {
+                if (HasConnectionIn(nodeRestore.Identifier))
+                    node.SetSignal(nodeRestore.Signal, false);
+            }
+            else
+            {
+                node.SetSignal(nodeRestore.Signal, false);
+            }                
         }
 
         _spawnedElements.Add(data.Id, element);
+    }
+
+    private static bool HasConnectionIn(SignalNodeIdentifier identifier)
+    {
+        foreach (var connection in _cables)
+            if (connection.InputIdentifier == identifier) 
+                return true;
+
+        return false;
     }
 
     private static void SpawnCable(CableRestoreData data)

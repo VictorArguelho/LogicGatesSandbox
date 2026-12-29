@@ -5,8 +5,8 @@ using UnityEngine;
 [RequireComponent(typeof(Selectable))]
 public class SignalNode : MonoBehaviour
 {
-    private SignalNodeIdentifier? _connectedInput;
-    private readonly HashSet<SignalNodeIdentifier> _connectedOutputs = new();
+    private SignalNode _connectedInput;
+    private readonly HashSet<SignalNode> _connectedOutputs = new();
 
     private Selectable _selectable;
 
@@ -34,7 +34,6 @@ public class SignalNode : MonoBehaviour
         _selectable.OnDelete += HandleDelete;
         SignalNodeManager.RegisterNodeSelectable(_selectable);
     }
-
 
     private void OnDisable()
     {
@@ -69,9 +68,9 @@ public class SignalNode : MonoBehaviour
     public SignalNodeRestoreData GetRestoreData() =>
         new(
             Identifier,
-            Signal
-        );
-
+            Signal,
+            _connectedInput != null
+        );    
 
     public void Delete() =>
         _selectable.Delete();
@@ -97,11 +96,11 @@ public class SignalNode : MonoBehaviour
     public void InvertSignal() =>
         SetSignal(!Signal);
 
-    public bool IsConnectedIn(SignalNodeIdentifier identifier) =>
-        _connectedInput == identifier;
+    public bool IsConnectedIn(SignalNode node) =>
+        _connectedInput == node;
 
-    public bool IsConnectedOut(SignalNodeIdentifier identifier) =>
-        _connectedOutputs.Contains(identifier);
+    public bool IsConnectedOut(SignalNode node) =>
+        _connectedOutputs.Contains(node);
 
     public void Disconnect(SignalNode node)
     {
@@ -114,7 +113,7 @@ public class SignalNode : MonoBehaviour
 
     public bool TryConnectIn(SignalNode node, bool doColaterals = true)
     {
-        if (node == this || !CanConnectIn || IsConnectedIn(node.Identifier))
+        if (node == this || !CanConnectIn || IsConnectedIn(node))
             return false;
 
         if (!node.TryConnectOut(this))
@@ -126,7 +125,7 @@ public class SignalNode : MonoBehaviour
 
     private bool TryConnectOut(SignalNode node)
     {
-        if (node == this || !CanConnectOut || IsConnectedOut(node.Identifier))
+        if (node == this || !CanConnectOut || IsConnectedOut(node))
             return false;
 
         ConnectOut(node);
@@ -135,7 +134,7 @@ public class SignalNode : MonoBehaviour
 
     private void DisconnectIn(SignalNode node)
     {
-        if (_connectedInput != node.Identifier)
+        if (_connectedInput != node)
             return;
 
         _connectedInput = null;
@@ -149,7 +148,7 @@ public class SignalNode : MonoBehaviour
 
     private void DisconnectOut(SignalNode node)
     {
-        if (_connectedOutputs.Remove(node.Identifier))
+        if (_connectedOutputs.Remove(node))
         {
             node.OnDelete -= DisconnectOut;
             OnDisconnectOut?.Invoke(node);
@@ -158,7 +157,7 @@ public class SignalNode : MonoBehaviour
 
     private void ConnectIn(SignalNode node, bool doColaterals = true)
     {
-        _connectedInput = node.Identifier;
+        _connectedInput = node;
 
         node.OnSignalChange += HandleInputSignalChange;
         node.OnDelete += DisconnectIn;
@@ -169,7 +168,7 @@ public class SignalNode : MonoBehaviour
 
     private void ConnectOut(SignalNode node)
     {
-        _connectedOutputs.Add(node.Identifier);
+        _connectedOutputs.Add(node);
 
         node.OnDelete += DisconnectOut;
     }
