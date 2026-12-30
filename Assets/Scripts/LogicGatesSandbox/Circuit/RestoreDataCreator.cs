@@ -2,7 +2,7 @@
 
 public static class RestoreDataCreator
 {
-    public static CircuitRestoreData Create(IElement[] elements, CircuitCable[] cables, Vector2 relativePosition) =>
+    public static CircuitRestoreData Create(IElement[] elements, Wire[] cables, Vector2 relativePosition) =>
         new(
             GetElementsRestoreData(elements, relativePosition),
             GetCablesRestoreData(cables)
@@ -32,9 +32,9 @@ public static class RestoreDataCreator
             element.SignalNodesRestoreData
         );
 
-    private static CableRestoreData[] GetCablesRestoreData(CircuitCable[] cables)
+    private static WireRestoreData[] GetCablesRestoreData(Wire[] cables)
     {
-        var cablesRestoreData = new CableRestoreData[cables.Length];
+        var cablesRestoreData = new WireRestoreData[cables.Length];
 
         for (int i = 0; i < cablesRestoreData.Length; i++)
         {
