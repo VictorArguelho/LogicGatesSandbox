@@ -177,6 +177,9 @@ public class SignalNode : MonoBehaviour
     {
         if (CanConnectOut)
             SignalNodeManager.TryStartConnection(this);
+
+        if (!ToolManager.IsTool(ToolCode.Main))
+            SelectionController.Deselect(_selectable);
     }
 
     private void HandleInputSignalChange(bool signal) =>

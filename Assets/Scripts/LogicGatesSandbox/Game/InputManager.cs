@@ -11,25 +11,24 @@ public partial class InputManager : Singleton<InputManager>
 
     public static event Action OnStartSpawnPreview;
     public static event Action OnEndSpawnPreview;
-    public static event Action OnStartPastePreview;
-    public static event Action OnEndPastePreview;
-
-    public static event Action OnCopy;
-    public static event Action OnPaste;
     public static event Action OnSpawn;
     public static event Action OnDelete;
+    public static event Action OnInteract;
+    public static event Action OnCopy;
+    public static event Action OnStartPastePreview;
+    public static event Action OnEndPastePreview;
+    public static event Action OnPaste;
 
     public static event Action OnStartSelect;
     public static event Action OnEndSelect;
-    public static event Action OnInteract;
-
-    public static event Action OnMouseMove;
 
     public static bool IsMovingCamera => Input.GetMouseButton(2);
-    public static bool IsDragging => Input.GetMouseButton(1);
+    public static bool IsDragging => IsTool(ToolCode.Main) && Input.GetMouseButton(1);
 
     public static bool IsShiftPressed => Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
     public static bool IsControlPressed => Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+
+    public static event Action OnMouseMove;
 
     public static Vector2 MouseScreenPosition { get; private set; }
     public static Vector2 MouseScreenTranslation { get; private set; }
@@ -37,6 +36,7 @@ public partial class InputManager : Singleton<InputManager>
     public static Vector2 MouseWorldTranslation { get; private set; }
     public static float ScrollDelta => Input.GetAxis("Mouse ScrollWheel");
 
+    private static bool _activated = true;
     public static bool Activated
     {
         get => _activated;
@@ -47,9 +47,7 @@ public partial class InputManager : Singleton<InputManager>
                 CancelActions();
         }
     }
-    private static bool IsInAction => _isSpawning || _isPasting;
-
-    private static bool _activated = true;
+    private static bool IsInAction => _isSelecting || _isSpawning || _isPasting;
 
     private static bool _isSelecting;
     private static bool _isSpawning;
@@ -71,9 +69,12 @@ public partial class InputManager : Singleton<InputManager>
             return;
 
         UpdateToolEvents();
-        UpdatePreviewEvents();
-        UpdateControlEvents();
-        UpdateInteractionEvents();
+
+        if (IsTool(ToolCode.Main))
+            UpdateMainToolEvents();
+
+
+        UpdateGeneralEvents();
     }
 
     private void OnApplicationFocus(bool hasFocus)
@@ -101,24 +102,42 @@ public partial class InputManager : Singleton<InputManager>
 
     private static void UpdateToolEvents()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1) && !IsInAction)
-            OnChangeTool?.Invoke(ToolCode.Selection);
+        if (IsInAction)
+            return;
 
-        if (Input.GetKeyDown(KeyCode.Alpha2) && !IsInAction)
-            OnChangeTool?.Invoke(ToolCode.Cable);
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+            OnChangeTool?.Invoke(ToolCode.Main);
+
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+            OnChangeTool?.Invoke(ToolCode.Wiring);
+
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+            OnChangeTool?.Invoke(ToolCode.Compact);
     }
 
-    private static void UpdatePreviewEvents()
+    private static void UpdateMainToolEvents()
     {
-
         if (Input.GetKeyDown(KeyCode.E) && !_isPasting && !_isSelecting)
         {
             _isSpawning = true;
             OnStartSpawnPreview?.Invoke();
-        }   
+        }
 
         if (Input.GetKeyUp(KeyCode.E) && _isSpawning)
+        {
+            _isSpawning = false;
             OnEndSpawnPreview?.Invoke();
+            OnSpawn?.Invoke();
+        }
+
+        if ((Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace)) && !IsInAction)
+            OnDelete?.Invoke();
+
+        if (Input.GetKeyDown(KeyCode.F) && !IsInAction)
+            OnInteract?.Invoke();
+
+        if (IsControlPressed && Input.GetKeyUp(KeyCode.C) && !IsInAction)
+            OnCopy?.Invoke();
 
         if (IsControlPressed && Input.GetKeyDown(KeyCode.V) && !_isSpawning && !_isSelecting)
         {
@@ -127,46 +146,26 @@ public partial class InputManager : Singleton<InputManager>
         }
 
         if (Input.GetKeyUp(KeyCode.V) && _isPasting)
-            OnEndPastePreview?.Invoke();
-    }
-
-    private static void UpdateControlEvents()
-    {
-        if (IsControlPressed && Input.GetKeyUp(KeyCode.C) && !IsInAction)
-            OnCopy?.Invoke();
-
-        if (Input.GetKeyUp(KeyCode.V) && _isPasting)
         {
             _isPasting = false;
+            OnEndPastePreview?.Invoke();
             OnPaste?.Invoke();
         }
-
-        if (Input.GetKeyUp(KeyCode.E) && _isSpawning)
-        {
-            _isSpawning = false;
-            OnSpawn?.Invoke();
-        }
-
-        if ((Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace)) && !IsInAction)
-            OnDelete?.Invoke();
     }
 
-    private static void UpdateInteractionEvents()
+    private static void UpdateGeneralEvents()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && !IsInAction)
         {
             _isSelecting = true;
             OnStartSelect?.Invoke();
         }
 
-        if (Input.GetMouseButtonUp(0))
+        if (Input.GetMouseButtonUp(0) && _isSelecting)
         {
             _isSelecting = false;
             OnEndSelect?.Invoke();
         }
-
-        if (Input.GetKeyDown(KeyCode.F) && !IsInAction)
-            OnInteract?.Invoke();
     }
 
     private static void CancelActions()
@@ -189,4 +188,7 @@ public partial class InputManager : Singleton<InputManager>
             OnEndSelect?.Invoke();
         }
     }
+
+    private static bool IsTool(params ToolCode[] tool) =>
+        ToolManager.IsTool(tool);
 }

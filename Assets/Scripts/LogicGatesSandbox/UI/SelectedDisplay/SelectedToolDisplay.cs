@@ -20,8 +20,9 @@ public class SelectedToolDisplay : MonoBehaviour
     private string GetToolName(ToolCode toolCode) =>
         toolCode switch
         {
-            ToolCode.Selection => "Ferramenta de seleção",
-            ToolCode.Cable => "Ferramenta de cabeamento",
+            ToolCode.Main => "Ferramenta principal",
+            ToolCode.Wiring => "Ferramenta de cabeamento",
+            ToolCode.Compact => "Ferramenta de compactação",
             _ => "Unknown Tool"
         };
 }

@@ -28,26 +28,38 @@ public partial class SelectionController : Singleton<SelectionController>
     public static Selectable[] GetAllSelected() =>
         _selected.ToArray();
 
+    public static void Deselect(Selectable selectable)
+    {
+        if (_selected.Remove(selectable))
+        {
+            selectable.Deselect();
+            selectable.OnDelete -= Deselect;
+        }
+    }
+
     private static void HandleStartSelect()
     {
-        if (SelectionManager.TrySelectUnderMouse(out var selected))
+        if (ToolManager.IsTool(ToolCode.Wiring, ToolCode.Compact))
         {
-            if (!InputManager.IsShiftPressed)
-                DeselectAll();
+            TrySelectUnderMouse();
+            return;
+        }
 
-            Select(selected);
-        } 
-        else
+        if (!TrySelectUnderMouse())
         {
             IsSelectingArea = true;
             StartSelectionPoint = InputManager.MouseWorldPosition;
-        }
+        } 
     }
 
     private static void HandleEndSelect()
     {
         if (!IsSelectingArea)
+        {
+            TrySelectUnderMouse();
             return;
+        }
+            
 
         IsSelectingArea = false;
 
@@ -56,6 +68,21 @@ public partial class SelectionController : Singleton<SelectionController>
 
         SelectionManager.SelectUnderArea(GetAreaBounds(InputManager.MouseWorldPosition), _areaSelected);
         SelectAllAreaSelected();
+    }
+
+    private static bool TrySelectUnderMouse()
+    {
+        var exists = SelectionManager.TrySelectUnderMouse(out var selected);
+
+        if (exists)
+        {
+            if (!InputManager.IsShiftPressed)
+                DeselectAll();
+
+            Select(selected);
+        }
+
+        return exists;
     }
 
     private static void SelectAllAreaSelected()
@@ -78,15 +105,6 @@ public partial class SelectionController : Singleton<SelectionController>
         {
             selectable.Select();
             selectable.OnDelete += Deselect;
-        }
-    }
-
-    private static void Deselect(Selectable selectable)
-    {
-        if (_selected.Remove(selectable))
-        {
-            selectable.Deselect();
-            selectable.OnDelete -= Deselect;
         }
     }
 

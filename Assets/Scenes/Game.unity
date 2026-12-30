@@ -2202,9 +2202,11 @@ MonoBehaviour:
   _toolSprites:
     _items:
     - key: 0
-      value: {fileID: -2059208213338485279, guid: fdc07afe27c61a04db2013ef703f7b81, type: 3}
+      value: {fileID: 21300000, guid: d3dd82c8036a3fd4b8499aebe2311e66, type: 3}
     - key: 1
-      value: {fileID: 9157104330270410004, guid: 9e7a164b825cd4141a093f96a40afc53, type: 3}
+      value: {fileID: 21300000, guid: 8cd901c85f6dc2945830c9f11ed42ff8, type: 3}
+    - key: 2
+      value: {fileID: 0}
   _image: {fileID: 1978716984}
   _name: {fileID: 722747516}
 --- !u!1 &794700946
@@ -4201,7 +4203,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2059208213338485279, guid: fdc07afe27c61a04db2013ef703f7b81, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d3dd82c8036a3fd4b8499aebe2311e66, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

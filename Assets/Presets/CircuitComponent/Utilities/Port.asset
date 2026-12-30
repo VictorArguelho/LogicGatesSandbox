@@ -19,7 +19,7 @@ MonoBehaviour:
     _type: 1
     _elementData:
       _previewImage: {fileID: 21300000, guid: de3b90a91faf0ba44987a32509b57f6a, type: 3}
-      _previewScale: 0.6
+      _previewScale: 0.5
       _type: 1
       _componentCode: 8
       _compactData:

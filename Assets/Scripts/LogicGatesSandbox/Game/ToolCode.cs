@@ -1,5 +1,6 @@
 ﻿public enum ToolCode
 {
-    Selection,
-    Cable
+    Main,
+    Wiring,
+    Compact
 }

@@ -43,7 +43,7 @@ public partial class SignalNodeManager : Singleton<SignalNodeManager>
 
     public static void TryStartConnection(SignalNode node)
     {
-        if (ToolManager.CurrentTool != ToolCode.Cable || IsConnecting)
+        if (ToolManager.CurrentTool != ToolCode.Wiring || IsConnecting)
             return;
 
         ConnectingOutputNode = node;
